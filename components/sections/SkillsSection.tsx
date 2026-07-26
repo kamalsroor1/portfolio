@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
+import { Briefcase, Calendar, Sparkles } from "lucide-react";
 
 interface Job {
   period: string;
@@ -71,8 +72,20 @@ const journeyMilestones = [
 ];
 
 export const SkillsSection = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start center", "end center"],
+  });
+
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   return (
-    <section id="skills" className="py-24 px-6 border-b border-border-subtle relative bg-bg">
+    <section id="skills" ref={containerRef} className="py-24 px-6 border-b border-border-subtle relative bg-bg">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <SectionHeader
@@ -81,43 +94,74 @@ export const SkillsSection = () => {
           description="Detailed timeline of my professional career, enterprise positions, and core developmental milestones."
         />
 
-        {/* Experience List (Table-like in ref.webp) */}
-        <div className="flex flex-col gap-6 mb-20">
+        {/* Experience List with Animated Timeline Line */}
+        <div className="relative pl-6 md:pl-8 mb-20 flex flex-col gap-8">
+          {/* Timeline background track line */}
+          <div className="absolute top-2 bottom-2 left-2 md:left-3 w-[2px] bg-white/10 rounded-full" />
+
+          {/* Animated Scroll Progress Line */}
+          <motion.div
+            style={{ scaleY }}
+            className="absolute top-2 bottom-2 left-2 md:left-3 w-[2px] bg-gradient-to-b from-accent to-accent-cyan origin-top rounded-full shadow-[0_0_12px_rgba(139,92,246,0.8)]"
+          />
+
           {workExperience.map((job, index) => (
             <motion.div
               key={job.company + job.role}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.8 }}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ delay: index * 0.1, duration: 0.6 }}
+              className="relative"
             >
-              <Card className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start border-border-subtle/50">
-                {/* Date range */}
-                <div className="lg:col-span-3">
-                  <span className="font-mono text-xs text-accent-glow font-bold block mb-1">
-                    {job.period}
-                  </span>
-                  <span className="font-display text-text-secondary text-sm font-semibold uppercase block">
+              {/* Pulsing Milestone Node on Timeline */}
+              <div className="absolute -left-[23px] md:-left-[27px] top-6 w-4 h-4 rounded-full bg-bg border-2 border-accent flex items-center justify-center z-20 group">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan animate-ping" />
+              </div>
+
+              <Card className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start border-border-subtle/50 relative overflow-hidden group">
+                {/* Spotlight Ambient Glow */}
+                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-2xl group-hover:bg-accent/15 transition-all duration-500 pointer-events-none" />
+
+                {/* Date & Company */}
+                <div className="lg:col-span-3 flex flex-col gap-1">
+                  <div className="inline-flex items-center gap-1.5 text-accent-glow font-mono text-xs font-bold">
+                    <Calendar size={13} />
+                    <span>{job.period}</span>
+                  </div>
+                  <span className="font-display text-text-secondary text-sm font-semibold uppercase tracking-wider">
                     {job.company}
                   </span>
                 </div>
 
                 {/* Role & Description */}
-                <div className="lg:col-span-6 flex flex-col gap-3">
-                  <h4 className="text-lg font-bold font-display uppercase tracking-wide text-text-primary">
-                    {job.role}
-                  </h4>
-                  <p className="text-text-secondary text-sm leading-relaxed">
+                <div className="lg:col-span-6 flex flex-col gap-2.5">
+                  <div className="flex items-center gap-2">
+                    <Briefcase size={16} className="text-accent-cyan" />
+                    <h4 className="text-lg font-bold font-display uppercase tracking-wide text-text-primary group-hover:text-accent-glow transition-colors">
+                      {job.role}
+                    </h4>
+                  </div>
+                  <p className="text-text-secondary text-xs md:text-sm leading-relaxed">
                     {job.description}
                   </p>
                 </div>
 
-                {/* Tech Badges */}
-                <div className="lg:col-span-3 flex flex-wrap gap-2 lg:justify-end">
+                {/* Interactive Skill Badges */}
+                <div className="lg:col-span-3 flex flex-wrap gap-1.5 lg:justify-end">
                   {job.stack.map((tech) => (
-                    <Badge key={tech} variant="secondary">
-                      {tech}
-                    </Badge>
+                    <motion.div
+                      key={tech}
+                      whileHover={{ scale: 1.08, y: -2 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                    >
+                      <Badge
+                        variant="secondary"
+                        className="px-2 py-0.5 text-xxs font-mono border border-accent/20 hover:border-accent-glow hover:bg-accent/20 hover:shadow-[0_0_12px_rgba(139,92,246,0.35)] transition-all duration-300 cursor-pointer"
+                      >
+                        {tech}
+                      </Badge>
+                    </motion.div>
                   ))}
                 </div>
               </Card>
@@ -125,11 +169,12 @@ export const SkillsSection = () => {
           ))}
         </div>
 
-        {/* Journey Markers Section from ref.webp */}
+        {/* Journey Markers Section */}
         <div className="mt-16">
-          <div className="mb-8">
-            <span className="font-mono text-xs text-text-secondary tracking-wider block">
-              .../Career Journey ...
+          <div className="mb-8 flex items-center gap-2">
+            <Sparkles size={16} className="text-accent-glow animate-pulse" />
+            <span className="font-mono text-xs text-text-secondary tracking-wider uppercase">
+              .../Career Journey Milestones ...
             </span>
           </div>
 
@@ -140,16 +185,18 @@ export const SkillsSection = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.15, duration: 0.8 }}
+                transition={{ delay: index * 0.15, duration: 0.6 }}
               >
-                <Card className="h-full flex flex-col gap-4 border-border-subtle/50 relative overflow-hidden group">
-                  {/* Subtle glowing card background */}
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-accent/2 rounded-full blur-2xl group-hover:bg-accent/5 transition-all duration-300" />
-                  
-                  <div className="font-mono text-3xl font-bold text-glow-violet text-accent">
-                    {milestone.year}
+                <Card className="h-full flex flex-col gap-3 border-border-subtle/50 relative overflow-hidden group hover:border-accent/40">
+                  {/* Pulsing year node accent */}
+                  <div className="flex items-center justify-between">
+                    <div className="font-mono text-3xl font-bold text-accent text-glow-violet tracking-tight">
+                      {milestone.year}
+                    </div>
+                    <div className="w-2.5 h-2.5 rounded-full bg-accent-cyan shadow-[0_0_10px_#06b6d4] animate-pulse" />
                   </div>
-                  <h4 className="font-display font-bold uppercase tracking-wide text-text-primary text-md">
+
+                  <h4 className="font-display font-bold uppercase tracking-wide text-text-primary text-sm group-hover:text-accent-cyan transition-colors">
                     {milestone.title}
                   </h4>
                   <p className="text-text-secondary text-xs leading-relaxed">

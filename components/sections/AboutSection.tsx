@@ -6,6 +6,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { skillCategories } from "@/data/skills";
+import { GitHubContributions } from "@/components/sections/GitHubContributions";
 
 export const AboutSection = () => {
   const personalDetails = [
@@ -106,6 +107,18 @@ export const AboutSection = () => {
               </motion.div>
             ))}
           </div>
+        </div>
+
+        {/* GitHub Contributions Live Heatmap Section */}
+        <div className="mt-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <GitHubContributions />
+          </motion.div>
         </div>
       </div>
     </section>

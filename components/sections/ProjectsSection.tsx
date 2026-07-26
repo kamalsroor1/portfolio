@@ -33,7 +33,7 @@ const testimonials = [
 export const ProjectsSection = () => {
   const [activeCategory, setActiveCategory] = useState<'all' | Project['category']>("all");
   const [currentPage, setCurrentPage] = useState(1);
-  const PROJECTS_PER_PAGE = 3;
+  const PROJECTS_PER_PAGE = 6;
 
   const handleCategoryChange = (cat: 'all' | Project['category']) => {
     setActiveCategory(cat);
