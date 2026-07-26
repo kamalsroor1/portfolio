@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { projects, Project } from "@/data/projects";
+import { ProjectCaseStudyModal } from "@/components/ui/ProjectCaseStudyModal";
 
 const categories: { label: string; value: 'all' | Project['category'] }[] = [
   { label: "All Work", value: "all" },
@@ -33,6 +34,7 @@ const testimonials = [
 export const ProjectsSection = () => {
   const [activeCategory, setActiveCategory] = useState<'all' | Project['category']>("all");
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const PROJECTS_PER_PAGE = 6;
 
   const handleCategoryChange = (cat: 'all' | Project['category']) => {
@@ -125,17 +127,26 @@ export const ProjectsSection = () => {
                       )}
                     </div>
                     
-                    <Link href={`/projects/${project.slug}`} className="w-full">
-                      <Button variant="glass" size="sm" className="w-full text-xs">
-                        View Case Study
-                      </Button>
-                    </Link>
+                    <Button
+                      variant="glass"
+                      size="sm"
+                      onClick={() => setSelectedProject(project)}
+                      className="w-full text-xs"
+                    >
+                      View Case Study
+                    </Button>
                   </div>
                 </Card>
               </motion.div>
             ))}
           </AnimatePresence>
         </div>
+
+        {/* Case Study Modal */}
+        <ProjectCaseStudyModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
 
         {/* Pagination Controls */}
         {totalPages > 1 && (

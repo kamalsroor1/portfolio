@@ -7,7 +7,9 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
+import { LiveTerminal } from "@/components/sections/LiveTerminal";
 import { SkillsSection } from "@/components/sections/SkillsSection";
+import { TechRadar } from "@/components/sections/TechRadar";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { BlogSection } from "@/components/sections/BlogSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -34,7 +36,9 @@ export default function Home() {
           <main className="min-h-screen bg-bg">
             <HeroSection />
             <AboutSection />
+            <LiveTerminal />
             <SkillsSection />
+            <TechRadar />
             <ProjectsSection />
             <BlogSection />
             <ContactSection />
