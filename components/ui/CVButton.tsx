@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { FileText, Download, ExternalLink, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { sendTelegramNotification } from "@/lib/telegram";
 
 interface CVButtonProps {
   variant?: "hero" | "navbar" | "about" | "footer";
@@ -19,14 +20,8 @@ export const CVButton = ({
   const cvUrl = "https://drive.google.com/file/d/1tsFAh_E2qMP1FzHO3a_T-bpTGFnT_sQ4/view?usp=sharing";
 
   const handleCVClick = () => {
-    // 1. Send instant Telegram Notification via API Route
-    try {
-      fetch("/api/notify-cv", { method: "POST" }).catch((err) =>
-        console.error("Telegram notification fetch error:", err)
-      );
-    } catch (e) {
-      console.error(e);
-    }
+    // 1. Send Telegram Notification (Works on Hostinger & Local)
+    sendTelegramNotification("cv").catch(console.error);
 
     // 2. Google Analytics Event Tracking (if GA script exists)
     if (typeof window !== "undefined" && (window as any).gtag) {

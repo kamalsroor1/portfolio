@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { sendTelegramNotification } from "@/lib/telegram";
 
 export const VisitorTracker = () => {
   useEffect(() => {
@@ -8,7 +9,7 @@ export const VisitorTracker = () => {
       const alreadyNotified = sessionStorage.getItem("visit_notified");
       if (!alreadyNotified) {
         sessionStorage.setItem("visit_notified", "true");
-        fetch("/api/notify-visit", { method: "POST" }).catch((err) =>
+        sendTelegramNotification("visit").catch((err) =>
           console.error("Failed to notify visitor:", err)
         );
       }
