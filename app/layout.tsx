@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { VisitorTracker } from "@/components/ui/VisitorTracker";
 
 const siteUrl = "https://kamal-sroor.online";
 
@@ -144,6 +145,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <VisitorTracker />
         <ScrollProgressBar />
         <CustomCursor />
         {children}

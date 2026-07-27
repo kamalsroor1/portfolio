@@ -6,6 +6,7 @@ import { Loader } from "@/components/ui/Loader";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { StatsCounterSection } from "@/components/sections/StatsCounter";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { LiveTerminal } from "@/components/sections/LiveTerminal";
 import { SkillsSection } from "@/components/sections/SkillsSection";
@@ -35,6 +36,7 @@ export default function Home() {
           <Navbar />
           <main className="min-h-screen bg-bg">
             <HeroSection />
+            <StatsCounterSection />
             <AboutSection />
             <LiveTerminal />
             <SkillsSection />

@@ -6,6 +6,7 @@ import { Mail, ArrowDown, Sparkles, Cpu } from "lucide-react";
 import { Github, Linkedin, PythonIcon, FastAPIIcon } from "@/components/ui/Icons";
 import { Button } from "@/components/ui/Button";
 import { NeuralNetworkBackground } from "@/components/ui/NeuralNetworkBackground";
+import { CVButton } from "@/components/ui/CVButton";
 
 const roles = [
   "Python & AI Developer",
@@ -274,8 +275,9 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.8 }}
-            className="mt-2"
+            className="mt-2 flex flex-wrap items-center gap-4"
           >
+            <CVButton variant="hero" />
             <Button
               variant="glass"
               className="rounded-full px-8 py-3 border-white/20 hover:border-accent hover:shadow-[0_0_15px_rgba(124,58,237,0.3)] transition-all duration-300 font-display uppercase tracking-widest text-xs"

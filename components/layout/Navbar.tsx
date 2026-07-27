@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Download, Mail } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { CVButton } from "@/components/ui/CVButton";
 import { cn } from "@/lib/utils";
 
 export const Navbar = () => {
@@ -102,6 +103,7 @@ export const Navbar = () => {
 
         {/* Desktop Actions */}
         <div className="hidden md:flex items-center gap-3">
+          <CVButton variant="navbar" />
           <a
             href="https://wa.me/201012316954"
             target="_blank"
@@ -160,12 +162,7 @@ export const Navbar = () => {
           ))}
         </div>
         <div className="flex flex-col gap-3 mt-4">
-          <a href="/resume.pdf" download="Kamal_Sroor_CV.pdf" className="w-full">
-            <Button variant="glass" className="w-full flex items-center justify-center gap-2">
-              <Download size={16} />
-              <span>Download Resume</span>
-            </Button>
-          </a>
+          <CVButton variant="about" className="w-full" />
           <Link href="/#contact" onClick={(e) => handleLinkClick(e, "/#contact")} className="w-full">
             <Button variant="primary" className="w-full">
               Light Up the Talk

@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { skillCategories } from "@/data/skills";
 import { GitHubContributions } from "@/components/sections/GitHubContributions";
+import { CVButton } from "@/components/ui/CVButton";
 
 export const AboutSection = () => {
   const personalDetails = [
@@ -47,6 +48,9 @@ export const AboutSection = () => {
               <p>
                 Specialized in Python (FastAPI, Django) and PHP (Laravel, Livewire), with extensive experience in NestJS, Redis, WebSockets, and custom AI integrations. Passionate about open-source tooling, clean code practices (SOLID, TDD), and building multi-tenant SaaS environments that scale to millions of requests.
               </p>
+              <div className="pt-2">
+                <CVButton variant="about" className="w-full sm:w-auto" />
+              </div>
             </motion.div>
 
             {/* Parameter Table from ref.webp */}

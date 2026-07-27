@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Mail, MapPin } from "lucide-react";
 import { Github, Linkedin } from "@/components/ui/Icons";
+import { CVButton } from "@/components/ui/CVButton";
 
 
 export const Footer = () => {
@@ -47,11 +48,12 @@ export const Footer = () => {
             <h4 className="font-display font-semibold uppercase text-text-primary mb-4 tracking-wider">
               Quick Links
             </h4>
-            <div className="flex gap-6 text-sm text-text-secondary">
+            <div className="flex flex-wrap justify-center gap-6 text-sm text-text-secondary items-center">
               <Link href="/#home" className="hover:text-accent-glow transition-colors">Home</Link>
               <Link href="/#about" className="hover:text-accent-glow transition-colors">About</Link>
               <Link href="/#projects" className="hover:text-accent-glow transition-colors">Projects</Link>
               <Link href="/blog" className="hover:text-accent-glow transition-colors">Blog</Link>
+              <CVButton variant="footer" />
             </div>
           </div>
 
