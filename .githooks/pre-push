@@ -1,0 +1,9 @@
+#!/bin/sh
+# Rejects pushing branches whose name mentions an AI tool.
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if printf '%s' "$remote_ref" | grep -Eiq 'claude|anthropic|openai|copilot|gemini|gpt|codex|cursor'; then
+    echo "pre-push: blocked — branch/tag names must not mention AI tools ($remote_ref)." >&2
+    exit 1
+  fi
+done
+exit 0

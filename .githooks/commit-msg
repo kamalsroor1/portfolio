@@ -1,0 +1,20 @@
+#!/bin/sh
+# Rejects commits whose message or author identity mentions an AI tool or model.
+# Enabled by `npm install` (package.json "prepare": git config core.hooksPath .githooks).
+msg_file="$1"
+# Ignore comment lines git adds to the editor template.
+body=$(grep -v '^#' "$msg_file" | sed -e 's/\.claude//gI' -e 's/CLAUDE\.md//gI' -e 's/AGENTS\.md//gI' -e 's/\.agents//gI')
+pattern='co-authored-by|generated (with|by)|🤖|\bclaude\b|anthropic|\b(opus|sonnet|haiku|fable)\b|\b(chat)?gpt|openai|copilot|gemini|\bcursor\b|\bcodex\b|windsurf|ai[- ]generated'
+
+if printf '%s' "$body" | grep -Eiq "$pattern"; then
+  echo "commit-msg: blocked — commit messages must not mention AI tools/models or carry AI Co-Authored-By trailers." >&2
+  printf '%s\n' "$body" | grep -Ein "$pattern" >&2
+  exit 1
+fi
+
+ident="$(git var GIT_AUTHOR_IDENT) $(git var GIT_COMMITTER_IDENT)"
+if printf '%s' "$ident" | grep -Eiq 'claude|anthropic|openai|copilot|gemini|noreply@anthropic'; then
+  echo "commit-msg: blocked — author/committer identity must be a human, not an AI tool." >&2
+  exit 1
+fi
+exit 0
