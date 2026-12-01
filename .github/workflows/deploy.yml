@@ -5,6 +5,9 @@ on:
     branches:
       - main # قم بتغييرها إلى master إذا كان هذا هو فرعك الرئيسي
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -31,7 +34,7 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: 1
 
-      - name: Deploy to Hostinger via FTP/SFTP
+      - name: Deploy to Hostinger via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: '145.79.20.98'
@@ -40,7 +43,10 @@ jobs:
           server-dir: /public_html/
           local-dir: ./out/
           port: 21 # أو 22 إذا قمت بتفعيل SFTP الآمن في هوستينجر
-          dangerous-clean-slate: true
-          protocol: ftp
+          # No clean slate: the action syncs against its state file and only deletes removed files,
+          # so the live site isn't emptied during each upload.
+          # FTPS encrypts the password and files in transit. Hostinger's certificate doesn't match
+          # the bare IP above, so verification stays loose; switch to the FTP hostname + strict to pin it.
+          protocol: ftps
           security: loose
           timeout: 120000
