@@ -2,8 +2,11 @@
 /**
  * Shared helpers for notify.php (collects events) and stats.php (dashboard).
  *
- * Everything private lives one level ABOVE the web root, which deploys never touch:
- *   kamal-notify.php       config: ['token' => …, 'chat_id' => …, 'stats_password' => …]
+ * Config comes from two places (the second overrides the first):
+ *   public_html/_private/config.php  written by CI from GitHub secrets (STATS_PASSWORD, TELEGRAM_BOT_TOKEN,
+ *                                    TELEGRAM_CHAT_ID); the folder is blocked by its own .htaccess
+ *   kamal-notify.php                 optional, one level ABOVE the web root, edited by hand on the server
+ * Data lives one level above the web root, which deploys never touch:
  *   kamal-analytics.sqlite the events database (created automatically)
  *   kamal-analytics.salt   random salt for the daily visitor hash (created automatically)
  *
@@ -28,10 +31,15 @@ function ks_private_dir(): string
 
 function ks_config(): array
 {
-    $file = ks_private_dir() . '/kamal-notify.php';
-    if (!is_readable($file)) return [];
-    $cfg = require $file;
-    return is_array($cfg) ? $cfg : [];
+    static $cfg = null;
+    if ($cfg !== null) return $cfg;
+    $cfg = [];
+    foreach ([__DIR__ . '/_private/config.php', ks_private_dir() . '/kamal-notify.php'] as $file) {
+        if (!is_readable($file)) continue;
+        $part = require $file;
+        if (is_array($part)) $cfg = array_merge($cfg, array_filter($part, fn($v) => is_string($v) && $v !== ''));
+    }
+    return $cfg;
 }
 
 function ks_db(): ?PDO

@@ -59,6 +59,22 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: 1
 
+      - name: Write server config from secrets
+        if: steps.gate.outputs.skip != 'true'
+        # Dashboard password + Telegram bot for notify.php / stats.php. Lands in out/_private/, which its .htaccess blocks.
+        run: |
+          node -e '
+            const c = { stats_password: process.env.STATS_PASSWORD, token: process.env.TELEGRAM_BOT_TOKEN, chat_id: process.env.TELEGRAM_CHAT_ID };
+            for (const k of Object.keys(c)) if (!c[k]) delete c[k];
+            const b64 = Buffer.from(JSON.stringify(c)).toString("base64");
+            require("fs").writeFileSync("out/_private/config.php", "<?php return json_decode(base64_decode(\x27" + b64 + "\x27), true);\n");
+            console.log("config keys:", Object.keys(c).join(", ") || "none");
+          '
+        env:
+          STATS_PASSWORD: ${{ secrets.STATS_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
       - name: Deploy to Hostinger via FTPS
         if: steps.gate.outputs.skip != 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
