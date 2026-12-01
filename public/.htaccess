@@ -37,11 +37,14 @@
     AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
 </IfModule>
 
-# Browser Caching (الاحتفاظ بالملفات الثابتة في متصفح الزائر لسرعة التصفح)
+# Browser Caching
+# HTML must revalidate on every visit: each deploy replaces the hashed JS chunks, and a cached
+# page pointing at deleted chunks would break. Hashed assets under /_next/static never change.
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresDefault "access plus 1 month"
-    
+    ExpiresByType text/html "access plus 0 seconds"
+
     # Images & Fonts
     ExpiresByType image/x-icon "access plus 1 year"
     ExpiresByType image/jpeg "access plus 1 year"
@@ -49,8 +52,28 @@
     ExpiresByType image/webp "access plus 1 year"
     ExpiresByType image/svg+xml "access plus 1 year"
     ExpiresByType font/woff2 "access plus 1 year"
-    
-    # CSS & JS
-    ExpiresByType text/css "access plus 1 month"
-    ExpiresByType application/javascript "access plus 1 month"
+
+    # CSS & JS: every file is content-hashed by Next (/_next/static/...), so a year is safe
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|txt|xml|json)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+
+    # ------------------------------------------------------------------
+    # Security headers
+    # script-src needs 'unsafe-inline': Next's static export inlines its page data and the
+    # site's boot / lazy-hydration loaders. Everything else is same-origin only.
+    # If NEXT_PUBLIC_CHAT_ENDPOINT is ever set, add its origin to connect-src.
+    # ------------------------------------------------------------------
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Header always set X-Frame-Options "DENY"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 </IfModule>

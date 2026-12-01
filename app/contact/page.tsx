@@ -1,28 +1,17 @@
-import React from "react";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { ContactSection } from "@/components/sections/ContactSection";
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
+import { Contact } from "@/components/fde/HomeSections";
 
+export const metadata: Metadata = pageMeta({
+  title: "Contact — hire a Forward Deployed Engineer",
+  description: "Contact Kamal Sroor by email, WhatsApp or LinkedIn. Open to full-time Forward Deployed / Solutions Engineer roles — remote, or on-site in KSA, UAE or Qatar.",
+  path: "/contact/",
+});
 
 export default function ContactPage() {
   return (
-    <>
-      <Navbar />
-      <main className="min-h-screen bg-bg pt-32 pb-12 grid-bg-pattern">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="mb-4">
-            <Link href="/" className="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-accent-glow transition-colors font-mono">
-              <ArrowLeft size={16} />
-              <span>Back to Home</span>
-            </Link>
-          </div>
-          <ContactSection />
-        </div>
-      </main>
-      <Footer />
-    </>
+    <main id="main" className="fde">
+      <Contact headingLevel={1} />
+    </main>
   );
 }
-export const dynamic = "force-static";

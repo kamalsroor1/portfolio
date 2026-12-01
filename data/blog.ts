@@ -15,8 +15,8 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: 'transition-laravel-to-python-ai',
-    title: 'From Laravel to Python & AI: A New Journey & Challenge 🚀',
-    summary: 'Why I am shifting focus to Python, AI, and Agentic Workflows after years of building scalable backend architectures in PHP Laravel.',
+    title: "From Laravel to Python and AI: why I'm switching focus",
+    summary: "After years of building Laravel APIs, I'm moving to Python, FastAPI and AI agents. Here is why, what I expect to be hard, and what advice I need.",
     category: 'ai',
     publishDate: 'July 08, 2026',
     readTime: '3 min read',
@@ -25,31 +25,28 @@ export const blogPosts: BlogPost[] = [
       avatar: '/images/avatar.jpg'
     },
     content: `
-Shifting from Laravel to Python and AI... a new step and a challenge I have been looking forward to for a long time! 🚀
+I'm moving my main focus from Laravel to Python. The goal is AI engineering and agentic workflows.
 
-After an excellent journey in the world of PHP Laravel, building robust APIs, and designing systems that withstand heavy traffic, it is time for the next big leap. 🎯
+I've spent years in PHP and Laravel, building APIs and designing systems that hold up under load. I'm not throwing that away. I'm taking it with me.
 
-I have decided to focus entirely on Python in the coming period, diving headfirst into the world of AI and Agentic Workflows! 🐍🧠
+Python is where most AI work happens today, but a working model is the easy part of an AI application. The hard part is the backend thinking around it: scale, performance, how the data is laid out. That is what I already do, so the plan is to combine it with Python's AI tooling.
 
-This decision did not come out of nowhere. Python today is the core engine behind the artificial intelligence revolution we are living in.
-To build truly intelligent applications, it is no longer just about having a working model; it is about merging the mindset of a Backend developer (who thinks about scale, performance, and data architecture) with Python's AI capabilities. This fusion opens up entirely new horizons for building integrated, smart solutions.
+I'll write about it as I go:
+* The problems I hit while moving from Laravel to FastAPI, Django and Python in general.
+* Practices that work in AI engineering.
+* Real code and small projects where I try LLMs and agents.
 
-The journey has already begun, and as always, I am not just announcing it—I will share the process with you step-by-step:
-* **Technical challenges** I face while shifting my mindset from Laravel to FastAPI, Django, and Python in general.
-* **Tricks and best practices** in AI Engineering.
-* **Real code and practical projects** where we experiment with LLMs and AI Agents together.
+I'd like advice before I go further:
+1. For agents and LLMs, should I start with LangChain or LlamaIndex, or learn the native APIs and build RAG from scratch first?
+2. What trap did you fall into when you started with AI, and wish someone had warned you about?
 
-Since starting right is half the battle, I need your advice and experience 🤝:
-1. For Agentic AI and LLMs, do you recommend out-of-the-box frameworks like LangChain and LlamaIndex, or should I focus on Native APIs and building RAG from scratch first?
-2. What is the biggest trap or red flag you faced when you first entered the AI domain that you wish someone had warned you about?
-
-Share your thoughts in the comments, and let's build the future together! 💪
+If you've made this move yourself, I'd like to hear what you would do differently.
     `
   },
   {
     slug: 'ai-workflow-automation',
-    title: 'AI Beyond Code Generation: Automating the Entire Developer Workflow 🤖',
-    summary: 'How I integrate AI inside NestJS backend workflows to automate CRUD generation, project planning, and PR code reviews.',
+    title: 'Using AI beyond autocomplete in my dev workflow',
+    summary: 'How I use AI on a NestJS project for planning, CRUD generation, pull-request review and documentation that updates itself.',
     category: 'ai',
     publishDate: 'July 15, 2026',
     readTime: '3 min read',
@@ -58,34 +55,32 @@ Share your thoughts in the comments, and let's build the future together! 💪
       avatar: '/images/avatar.jpg'
     },
     content: `
-AI is not just for writing code—I use it to automate the entire development workflow! 🤖
+On a recent NestJS project, the biggest change for me was not the code. It was how I build around it. Three uses of AI made the difference.
 
-The part that made the biggest difference for me in this project wasn't the code itself, but the way I build! ⚡
+### A CRUD generator inside the project
 
-### 3 ways AI has changed how I work:
+I built a generator into the system that creates a new CRUD module in minutes. Every module after the first one starts from it, so that time adds up.
 
-1️⃣ **Custom CRUD Generator:**
-A tool programmed directly into the system to generate any new CRUD module in minutes. This saves a massive amount of time on future projects!
+### Planning before coding
 
-2️⃣ **AI-Driven Project Planning:**
-Using AI to define tasks and map the project roadmap before writing a single line of code. The result? Complete clarity and fewer decision-making bottlenecks during development.
+Before I write any code, I use AI to break the project into tasks and sketch a roadmap. I get a clear plan, and I make fewer decisions halfway through the build.
 
-3️⃣ **Automated Documentation & PR Reviews:**
-This is the most powerful! 🔥
-With every Pull Request, the AI:
-* Reviews all code changes.
-* Records everything in doc and history files.
-* Automatically writes and updates the documentation!
+### Documentation and PR reviews
 
-The final result: a complete \`docs/\` directory with detailed, automatically updated explanations of every feature in the system—with zero manual intervention! 🤯
+This is the most useful of the three. On every pull request, the AI:
+* reviews the changes,
+* records them in doc and history files,
+* writes or updates the documentation.
 
-Documentation has always been a developer's worst enemy 😄 What do you think of this level of automation?
+The result is a \`docs/\` directory that explains every feature in the system and stays current without anyone editing it by hand.
+
+Documentation was always the task nobody wanted. Are you automating it too?
     `
   },
   {
     slug: 'live-tracking-system-design',
-    title: 'System Design for Live Geolocation Tracking in Delivery Apps 📍',
-    summary: 'How to scale live driver tracking for thousands of concurrent users using Redis Geo, WebSockets, and database batch updates.',
+    title: 'Live driver tracking: system design with Redis Geo',
+    summary: 'How I would design live driver tracking for a delivery app: Redis Geo for locations, WebSockets for customers, batched writes to MySQL.',
     category: 'architecture',
     publishDate: 'July 18, 2026',
     readTime: '5 min read',
@@ -94,34 +89,37 @@ Documentation has always been a developer's worst enemy 😄 What do you think o
       avatar: '/images/avatar.jpg'
     },
     content: `
-Attention Laravel and Backend developers! 👋
+A delivery app like Talabat or Uber needs live driver tracking, and the obvious way to build it can take your server down. This is the design I would use in Laravel.
 
-If you are building a delivery app like 'Talabat' or 'Uber' and need to handle live driver tracking without crashing your servers, read on for the ultimate system design blueprint for Geolocation:
+The obvious way is to let the mobile app write each driver's location to the database every second. Take 5,000 active drivers sending one request per second. That is 5,000 writes per second to your database. A standard MySQL setup won't cope, latency climbs, and customers watch the driver stutter across the map.
 
-Do not design your API to let mobile clients write location updates directly to your relational database every second! 🛑 This is server suicide. Imagine having 5,000 active delivery drivers, each sending a request every second. That is 5,000 writes/sec to your database! No standard MySQL setup will survive that, latency will skyrocket, and users will see choppy, lagging movements on their maps.
+### Put locations in Redis Geo
 
-### 1️⃣ The Magic Solution: Redis Geo 🚀
-Instead of writing to MySQL, receive the latitude and longitude and write them directly to Redis using commands like \`GEOADD\`. Redis runs in-memory, which means it is blazingly fast and can easily handle thousands of updates per second without breaking a sweat.
+Skip MySQL for live positions. Receive the latitude and longitude and write them to Redis with commands like \`GEOADD\`. Redis runs in memory, so it can take thousands of updates per second without trouble.
 
-### 2️⃣ Live Client Broadcasting: WebSockets 📡
-How does the client track the driver in real-time? Do not use Polling (sending requests to check driver locations repeatedly). Instead, use WebSockets (such as Laravel Reverb or Pusher). As soon as Redis is updated, the backend broadcasts a real-time event to the channel of that specific client. The movement is rendered smoothly in a fraction of a second.
+### Push updates to the customer with WebSockets
 
-### 3️⃣ Trip History: Asynchronous Jobs ⚙️
-How do we preserve the trip history? We still need to write it to MySQL, but we do it smartly. Rather than writing every second, we buffer the coordinates in cache. Every minute or when the trip ends, we take the bulk data and execute a single batch insert to MySQL. This turns 60 database writes per minute into just one write! Performance scales exponentially. 😎
+Don't make the customer's app poll for the driver's position. Use WebSockets, with Laravel Reverb or Pusher. When Redis is updated, the backend broadcasts an event to the channel of the one customer waiting for that driver. The movement shows up on their screen within a fraction of a second.
 
-### 4️⃣ Handling Map Jumping 🗺️
-If a driver's internet connection drops and reconnects, their location will appear to 'jump' a large distance. The solution to this lies in frontend map interpolation. The mobile/web app should predict a smooth transition line between the old and new coordinates to make the vehicle glide smoothly instead of teleporting. 📍
+### Keep trip history, but write it in batches
 
-### 5️⃣ Scaling and Network Optimization 💰
-Do not send location updates if the driver is idling or has moved less than 10 meters. Implement a threshold client-side: 'Only update server if the driver moves more than 15 meters.' This reduces network traffic immensely and saves battery life.
+You still want the trip history in MySQL. Buffer the coordinates in cache and write them in one batch insert every minute, or when the trip ends. That turns 60 writes per minute into one.
 
-System design is not just about writing code that works—it is about writing code that lives and breathes under load. Keep building! 💪
+### Smooth out map jumps on the client
+
+If a driver loses signal and reconnects, the marker jumps across the map. The fix is on the client: interpolate between the old and new coordinates so the vehicle glides to its new position instead of teleporting.
+
+### Send fewer updates
+
+Don't send a location while the driver is idle. Add a distance threshold on the client, somewhere around 10 to 15 meters, and only update the server once the driver has moved that far. It cuts network traffic and saves battery.
+
+A system that works on your laptop is the easy part. The design above is about keeping it working under load.
     `
   },
   {
     slug: 'last-seen-system-design',
-    title: 'Designing "Last Seen" Architecture for Millions of Concurrent Users 💬',
-    summary: 'A deep dive into caching strategies, batch writing, and latency optimization for real-time online status systems.',
+    title: 'Designing a Last Seen system for millions of users',
+    summary: 'How to build Last Seen and online status without overloading the database: Redis TTL keys, batched writes and a cache-first read path.',
     category: 'architecture',
     publishDate: 'July 20, 2026',
     readTime: '5 min read',
@@ -130,31 +128,37 @@ System design is not just about writing code that works—it is about writing co
       avatar: '/images/avatar.jpg'
     },
     content: `
-System Design enthusiasts! 👋 If you are building a chat application and want to support millions of active users like WhatsApp or Telegram, here are the key details of 'Last Seen' tracking that differentiate junior developers from senior engineers:
+If you are building a chat app for millions of users, like WhatsApp or Telegram, "Last Seen" is a good test of how you handle writes. Here is how I would build it.
 
-### 1️⃣ Never update the database with every user activity! 🛑
-This is a critical mistake. If you have 10 million active users, writing every single presence update directly to your database will create massive write bottlenecks and crash the system. Write operations are expensive; minimize them as much as possible.
+### Don't write every activity to the database
 
-### 2️⃣ The In-Memory Solution: Redis 🚀
-Split your architecture into two layers: Real-time presence and Historical storage. For the active 'Online Status', store it in Redis with an Expiration TTL (e.g., 120 seconds) using commands like \`SETEX\`. As long as the user interacts, renew the key. If they close the app, the key naturally expires.
+With 10 million active users, writing each presence update straight to the database creates a write bottleneck that can bring the system down. Writes are expensive, so cut them wherever you can.
 
-### 3️⃣ Smart Database Updates (Time Buffering) 🕰️
-To maintain a historical 'Last Seen' timestamp, update the database in batches, not in real-time. For example, only write to the database if the user's cached status is older than 5 minutes: \`WHERE last_seen < NOW() - 5 MIN\`. This reduces database write loads by up to 80%!
+### Keep live presence in Redis
 
-### 4️⃣ Read Path: Caching First 🕵️‍♂️
-When showing status to other users, query Redis first. If the key exists, render 'Online Now'. If not, fetch the last seen timestamp from the database and display 'Last seen X minutes ago'. This saves millions of database hits.
+Split the problem into two layers: real-time presence and historical storage. Store the online status in Redis with a TTL of, say, 120 seconds, using a command like \`SETEX\`. While the user is active, renew the key. When they close the app, the key expires by itself.
 
-### 5️⃣ Offloading with Batch Background Jobs 😎
-Instead of running a single update query per user, collect presence updates in a background queue and run a bulk update query once every minute. This allows the database to breathe and ensures extreme performance.
+### Write the database timestamp on a delay
 
-### 6️⃣ Privacy and UX 🛡️
-If a user toggles 'Don't show last seen', disable tracking entirely. Additionally, cache database read results for a minute so that opening a profile repeatedly doesn't hit the database every single time.
+For the historical "Last Seen" timestamp, update the database in batches rather than in real time. For example, only write if the stored timestamp is more than 5 minutes old: \`WHERE last_seen < NOW() - 5 MIN\`. That cuts database write load by up to 80%. In the example from my original post, it took the load from 160,000 writes per second down to 30,000.
+
+### Read from Redis first
+
+When you show a user's status to someone else, check Redis first. If the key exists, show "Online now". If not, read the timestamp from the database and show "Last seen X minutes ago". This saves a very large number of database reads.
+
+### Batch the remaining writes
+
+Don't run one update query per user. Collect presence updates in a background queue and run one bulk update about once a minute. The database gets room to breathe.
+
+### Respect the privacy setting
+
+If a user turns off "show last seen", don't track them at all. Also cache the database results for a minute, so opening the same profile several times in a row doesn't hit the database each time.
     `
   },
   {
     slug: 'database-normalization-tradeoffs',
-    title: 'Database Normalization: When and Why You Should Break the Rules 🚀',
-    summary: 'Understanding academic 3NF normalization vs practical denormalization, caching layers, and system performance trade-offs.',
+    title: 'Database normalization: when to break the rules',
+    summary: 'When denormalizing is the right call: a 4-JOIN SQL example, the cases where it pays off, what it costs, and caching or views as alternatives.',
     category: 'backend',
     publishDate: 'July 22, 2026',
     readTime: '4 min read',
@@ -163,17 +167,14 @@ If a user toggles 'Don't show last seen', disable tracking entirely. Additionall
       avatar: '/images/avatar.jpg'
     },
     content: `
-In database engineering, when should we break normalization rules? 🚀
+We're taught never to repeat data. That is sound advice in theory, but real performance requirements sometimes push you to denormalize anyway.
 
-We are always told: 'Never repeat data (Normalization).' That is correct in academic theory, but in the real world, performance requirements often force us to denormalize for speed.
+### Clean schema or fast queries
 
-### 1️⃣ The Dilemma: Clean Schema vs Query Speed
+Say you want a user's country. In a strict third-normal-form (3NF) schema, you walk a long chain: \`User -> Address -> City -> Province -> Country\`. The query looks like this:
 
-#### The Academic Way (3NF)
-To find a user's country, database design says we traverse a long relationship chain: \`User -> Address -> City -> Province -> Country\`.
-This results in heavy query execution:
 \`\`\`sql
-SELECT users.name, countries.name 
+SELECT users.name, countries.name
 FROM users
 JOIN addresses ON users.id = addresses.user_id
 JOIN cities ON addresses.city_id = cities.id
@@ -181,49 +182,51 @@ JOIN provinces ON cities.province_id = provinces.id
 JOIN countries ON provinces.country_id = countries.id
 WHERE users.id = 12345;
 \`\`\`
-The problem? 4 JOINs for a simple piece of information! Under millions of concurrent requests, this query will severely bottleneck your database. 🤯
 
-#### The Practical Way (Denormalization)
-We bypass the chain by adding \`country_id\` directly to the \`users\` table.
-The result is an extremely fast query:
+That is 4 JOINs for one piece of information. With millions of concurrent requests, this query becomes a bottleneck.
+
+The denormalized version adds \`country_id\` directly to the \`users\` table:
+
 \`\`\`sql
-SELECT users.name, countries.name 
+SELECT users.name, countries.name
 FROM users
 JOIN countries ON users.country_id = countries.id
 WHERE users.id = 12345;
 \`\`\`
-The difference? Only a single JOIN! Response times drop to milliseconds, and database throughput scales. 🚀
+
+Now it is a single JOIN, and the response is much faster.
 
 ---
 
-### 2️⃣ When Should We Denormalize?
-We only use this tactic under specific circumstances:
-* **Read-Heavy Applications:** Like social media platforms, where content reading is far more frequent than writing.
-* **Static Data:** Data that rarely changes, such as country names or currency codes.
-* **Reporting & Analytics:** Storing pre-calculated aggregates (totals) to display them instantly instead of calculating them on the fly.
+### When I denormalize
+
+Only in specific cases:
+* **Read-heavy applications**, such as social media, where reading far outnumbers writing.
+* **Data that rarely changes**, such as country names or currency codes.
+* **Reporting**, where you store pre-calculated totals so you can show them instantly instead of recalculating each time.
 
 ---
 
-### 3️⃣ The Trade-offs
-Speed is not free; there are always trade-offs:
-* **Harder Updates:** If a country name changes, we must update it across all affected user rows, not just in one table.
-* **Storage Overhead:** Repeating data increases disk space usage, though this is negligible compared to performance gains.
-* **Data Inconsistency Risks:** Code must be highly accurate to prevent anomalies (e.g., a user living in 'Cairo' but mapped to 'France').
+### What it costs
+
+* **Updates get harder.** If a country name changes, you have to update it in every affected user row, not in one table.
+* **You store more.** Repeated data takes more disk. That is usually minor next to the speed gain.
+* **Data can drift.** The code has to be careful, or you end up with a user whose city is Cairo and whose country is France.
 
 ---
 
-### 4️⃣ Compromises
-If you do not want to alter your database schema, you can use:
-* **Caching (Redis):** Cache query results in memory for instant delivery.
-* **Materialized Views:** Dedicated tables that sync automatically with pre-joined results.
+### If you don't want to change the schema
 
-Summary: **Normalization is for data structure, Denormalization is for performance.** A great engineer knows exactly when and how to break the rules. 😉
+* **Caching with Redis:** keep the query result in memory and serve it from there.
+* **Materialized views:** separate tables that refresh themselves with the pre-joined results.
+
+My rule: normalize the schema by default, and denormalize where the read patterns justify the cost.
     `
   },
   {
     slug: 'rector-laravel-static-refactoring',
-    title: 'Laravel Refactoring: Clean Your Code Automatically Using Rector 🧰',
-    summary: 'A comprehensive guide on using Rector and rector-laravel to automate upgrades, helper updates, and validation styling.',
+    title: 'Rector for Laravel: automate refactors and upgrades',
+    summary: 'How Rector and rector-laravel rewrite old Laravel code for you: old helpers, class-name resolution and validation rules, plus framework upgrades.',
     category: 'backend',
     publishDate: 'July 25, 2026',
     readTime: '4 min read',
@@ -232,22 +235,21 @@ Summary: **Normalization is for data structure, Denormalization is for performan
       avatar: '/images/avatar.jpg'
     },
     content: `
-Laravel developers, meet the tool that will refactor your code in seconds! 🚀
+If you work in Laravel, you have probably asked how to clean up a codebase without breaking it, or how long the next framework upgrade will take. Rector helps with both.
 
-If you are a Laravel developer, you probably ask yourself: 'How can I clean up this codebase without breaking things?' or 'How long will this framework version upgrade take?' 🤔
-Meet Rector! 🚀
+Rector does **static refactoring** on PHP. You give it rules, and it walks the whole codebase and rewrites matching code. It is not a Find and Replace, because it understands PHP syntax. The \`rector-laravel\` package adds rules that know Laravel's conventions.
 
-Rector is a tool that performs **Static Refactoring** on PHP. Think of it as a smart robot that understands PHP syntax. Instead of simple Find & Replace, you feed it 'Rules' and it refactors your code perfectly.
+Here are three examples.
 
-The package \`rector-laravel\` is made specifically to understand Laravel architectures.
+#### Replace old helpers
 
-### 🛠️ Key Refactoring Examples:
-
-#### 1️⃣ Standardizing Old Helpers
 * **Before:** \`return \\Redirect::home();\`
 * **After:** \`return redirect()->home();\`
 
-#### 2️⃣ Using Class Names Instead of Strings (for IDE Autocomplete)
+#### Use class names instead of strings
+
+This lets your IDE autocomplete.
+
 * **Before:**
 \`\`\`php
 $service = app('some_service');
@@ -257,7 +259,8 @@ $service = app('some_service');
 $service = app(SomeService::class);
 \`\`\`
 
-#### 3️⃣ Converting Validation Rules to Array Format
+#### Convert validation rules to arrays
+
 * **Before:**
 \`\`\`php
 $request->validate([
@@ -271,16 +274,17 @@ $request->validate([
 ]);
 \`\`\`
 
-### 🏆 Key Benefits:
-* **Massive Time Savings:** Refactor hundreds of files in minutes.
-* **Easy Upgrades:** Migrating from Laravel 9 to 10? Rector automatically handles deprecated syntax.
-* **Consistent Code Quality:** Your team's code stays perfectly aligned with modern practices.
+### Why I use it
+
+* **Time.** It can refactor hundreds of files in minutes, instead of you editing them by hand.
+* **Upgrades.** Moving from Laravel 9 to 10? Rector rewrites deprecated syntax for you.
+* **Consistency.** The whole team's code follows the same conventions.
     `
   },
   {
     slug: 'winged-dragon-software-engineer-20-steps',
-    title: 'The Winged Dragon Route: 20 Steps to Software Engineering Legend 🐉',
-    summary: 'A structured roadmap covering computer architecture, databases, OOP, software design principles, and AI workflows.',
+    title: '20 steps to becoming a stronger software engineer',
+    summary: 'My 20-step roadmap for software engineers: computer and OS basics, databases, OOP, design patterns, architecture, CI/CD, Git and using AI well.',
     category: 'architecture',
     publishDate: 'July 28, 2026',
     readTime: '6 min read',
@@ -289,44 +293,47 @@ $request->validate([
       avatar: '/images/avatar.jpg'
     },
     content: `
-Want to become the kind of software engineer people call a legend? It is not magic—it is about mastering these 20 foundational steps. 🐉
+In Arabic, people sometimes call an engineer they swear by a "winged dragon". This is my list of 20 things I think that kind of engineer has learned, in five groups.
 
-### 🏛️ 1. The Foundation
-These core concepts support everything you build. Master them to write code that aligns with hardware constraints:
-* 💻 **Computer Architecture:** Understand how computers process instructions to avoid resource-heavy code.
-* ⚙️ **Operating Systems:** Learn how the OS manages Memory, Processes, and Threads.
-* 🌐 **Networking:** Understand protocols, latency, and routing so your APIs connect efficiently.
+### The foundation
 
-### 🛠️ 2. The Toolkit
-The tools you interact with daily:
-* 🚀 **Language Mastery:** Learn one language deeply to translate ideas into code quickly.
-* 🏗️ **OOP (Object-Oriented Programming):** Organize code logically to ensure readability.
-* 🗃️ **Data Structures:** Structure data optimally for the problem at hand.
-* 🧠 **Algorithms:** Write fast, resource-efficient problem-solving logic.
-* 🧩 **Problem Solving:** Train your mind to think logically rather than writing code by trial and error.
-* 🗄️ **Databases:** Learn how to store and query data cleanly and securely.
+These underlie everything else you build.
+* **Computer architecture:** how a computer processes instructions, so you don't write code that wastes resources.
+* **Operating systems:** how the OS manages memory, processes and threads.
+* **Networking:** protocols, latency and routing, so you know what happens when systems talk to each other.
 
-### 🏟️ 3. Entering the Arena
-Applying concepts to real systems:
-* 🛠️ **Frameworks:** Master a popular ecosystem to speed up time-to-market.
-* ✅ **Software Testing:** Write unit and integration tests to ensure 100% stable releases.
-* 🏆 **End-to-End Projects:** Build a full project from scratch to tie all concepts together.
+### The toolkit
 
-### 🏆 4. Beast Mode (Advanced Engineering)
-Moving from writing code to designing systems:
-* 📚 **Design Patterns:** Standardized solutions to recurring software engineering problems.
-* 📜 **Design Principles:** Write flexible, maintainable code using SOLID principles.
-* 🏛️ **Software Architecture:** Structure large codebases to prevent spaghetti code and separate concerns.
-* 🗺️ **UML Diagrams:** Draft architectures visually before writing code.
+What you use every day.
+* **One language, learned deeply:** so you can turn an idea into code quickly.
+* **OOP:** organizing code so it stays readable.
+* **Data structures:** picking the right one for the problem.
+* **Algorithms:** writing solutions that are fast and cheap to run.
+* **Problem solving:** thinking through a problem instead of changing code until it works.
+* **Databases:** storing and querying data cleanly and securely.
 
-### 🤝 5. Collaboration and Tooling
-Engineering in a team environment:
-* 🔄 **CI/CD Basics:** Automate code testing and deployments.
-* 🤝 **Version Control (Git):** Collaborate securely without overwriting your team's changes.
-* 🗣️ **Communication Skills:** Articulate ideas clearly to align with business and technical stakeholders.
-* 🤖 **AI Tools:** Use AI as an assistant to boost productivity, not a crutch to replace thinking.
+### Working on real systems
 
-Let me know which steps you are focusing on right now!
+* **A framework:** learn one ecosystem well, so you ship faster.
+* **Testing:** unit and integration tests, so you can trust your releases.
+* **A full project from scratch:** it ties the earlier steps together, even a small one.
+
+### Designing systems
+
+This is where you move from writing code to designing it.
+* **Design patterns:** standard solutions to problems that keep coming back.
+* **Design principles:** SOLID, for flexible and maintainable code.
+* **Software architecture:** structuring a large codebase so concerns stay separate.
+* **UML diagrams:** sketching the design before you write code.
+
+### Working in a team
+
+* **CI/CD basics:** automate testing and deployment.
+* **Version control with Git:** collaborate without overwriting each other's work.
+* **Communication:** explaining your ideas clearly to colleagues and stakeholders, technical or not.
+* **AI tools:** use them as an assistant that speeds you up, not as a crutch that replaces thinking.
+
+Which of these are you working on right now?
     `
   }
 ];

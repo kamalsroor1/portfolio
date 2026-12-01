@@ -1,194 +1,88 @@
-import { Metadata } from "next";
-import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Calendar, User } from "lucide-react";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
 import { blogPosts } from "@/data/blog";
+import { site } from "@/data/site";
+import { JsonLd, OG_IMAGE, abs, pageMeta } from "@/lib/seo";
+import { renderMarkdown } from "@/lib/markdown";
+import { cleanTitle } from "@/lib/text";
 
-interface BlogDetailPageProps {
-  params: Promise<{
-    slug: string;
-  }>;
-}
+type Props = { params: Promise<{ slug: string }> };
 
-// Required for Next.js Static Export
 export async function generateStaticParams() {
-  return blogPosts.map((post) => ({
-    slug: post.slug,
-  }));
+  return blogPosts.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: BlogDetailPageProps): Promise<Metadata> {
+const iso = (d: string) => new Date(`${d} 12:00 UTC`).toISOString().slice(0, 10);
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = blogPosts.find((p) => p.slug === slug);
-
-  if (!post) {
-    return {
-      title: "Article Not Found",
-    };
-  }
-
-  const title = post.title;
-  const description = post.summary;
-  const url = `https://kamal-sroor.online/blog/${post.slug}`;
-
-  return {
-    title,
-    description,
-    authors: [{ name: post.author.name }],
-    alternates: {
-      canonical: url,
-    },
-    openGraph: {
-      title,
-      description,
-      url,
-      type: "article",
-      publishedTime: post.publishDate,
-      authors: [post.author.name],
-      images: [
-        {
-          url: "/images/myimage.png",
-          alt: post.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  };
+  if (!post) return { title: "Article not found" };
+  return pageMeta({ title: cleanTitle(post.title), description: post.summary, path: `/blog/${post.slug}/`, type: "article", publishedTime: iso(post.publishDate) });
 }
 
-// Simple client-side helper to render basic markdown structures
-const renderContent = (markdownText: string) => {
-  const blocks = markdownText.split("\n\n");
-  
-  return blocks.map((block, idx) => {
-    const trimmed = block.trim();
-    
-    // Headers
-    if (trimmed.startsWith("## ")) {
-      return (
-        <h3 key={idx} className="text-xl md:text-2xl font-bold font-display uppercase tracking-wide text-text-primary mt-8 mb-4">
-          {trimmed.replace("## ", "")}
-        </h3>
-      );
-    }
-    
-    if (trimmed.startsWith("### ")) {
-      return (
-        <h4 key={idx} className="text-lg font-bold font-display uppercase tracking-wide text-text-primary mt-6 mb-3">
-          {trimmed.replace("### ", "")}
-        </h4>
-      );
-    }
-
-    // Code Blocks
-    if (trimmed.startsWith("```")) {
-      const lines = trimmed.split("\n");
-      const language = lines[0].replace("```", "") || "code";
-      const code = lines.slice(1, lines.length - 1).join("\n");
-      
-      return (
-        <div key={idx} className="my-6 rounded-md overflow-hidden border border-border-subtle bg-bg-deep/80 font-mono text-xs">
-          <div className="bg-white/[0.02] px-4 py-1.5 border-b border-border-subtle flex justify-between items-center text-text-secondary select-none">
-            <span>{language}</span>
-          </div>
-          <pre className="p-4 overflow-x-auto text-glow-cyan text-accent-cyan">
-            <code>{code}</code>
-          </pre>
-        </div>
-      );
-    }
-
-    // Unordered lists
-    if (trimmed.startsWith("* ") || trimmed.startsWith("- ")) {
-      const items = trimmed.split("\n");
-      return (
-        <ul key={idx} className="list-disc pl-6 my-4 flex flex-col gap-2 text-sm text-text-secondary">
-          {items.map((item, itemIdx) => (
-            <li key={itemIdx} className="leading-relaxed">
-              {item.replace(/^[\*\-]\s+/, "")}
-            </li>
-          ))}
-        </ul>
-      );
-    }
-
-    // Regular paragraphs
-    return (
-      <p key={idx} className="text-sm md:text-base text-text-secondary leading-relaxed mb-4">
-        {trimmed}
-      </p>
-    );
-  });
-};
-
-export default async function BlogPostDetailPage({ params }: BlogDetailPageProps) {
+export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = blogPosts.find((p) => p.slug === slug);
-
-  if (!post) {
-    notFound();
-  }
+  if (!post) notFound();
+  const url = abs(`/blog/${post.slug}/`);
+  const others = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
-    <>
-      <Navbar />
-      <main className="min-h-screen bg-bg pt-32 pb-24 px-6 grid-bg-pattern">
-        <div className="max-w-3xl mx-auto">
-          {/* Back button */}
-          <div className="mb-8 flex items-center justify-between border-b border-border-subtle pb-4">
-            <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-accent-glow transition-colors font-mono">
-              <ArrowLeft size={16} />
-              <span>Back to Blog</span>
-            </Link>
-            
-            <div className="flex gap-2">
-              <Badge variant="cyan" className="uppercase text-xxs">
-                {post.category}
-              </Badge>
-            </div>
-          </div>
-
-          {/* Headline Title */}
-          <SectionHeader
-            marker={`Blog / ${post.category}`}
-            title={post.title}
-          />
-
-          {/* Meta parameters */}
-          <div className="flex flex-wrap gap-6 items-center text-xs text-text-secondary font-mono mb-10">
-            <div className="flex items-center gap-1.5">
-              <User size={14} className="text-accent" />
-              <span>By {post.author.name}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Calendar size={14} className="text-accent" />
-              <span>{post.publishDate}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Clock size={14} className="text-accent" />
-              <span>{post.readTime}</span>
-            </div>
-          </div>
-
-          {/* Render blog post content */}
-          <Card hoverable={false} className="border-border-subtle/50 bg-white/[0.01]">
-            <article className="prose prose-invert max-w-none">
-              {renderContent(post.content)}
-            </article>
-          </Card>
+    <main id="main">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "@id": `${url}#article`,
+          headline: cleanTitle(post.title),
+          description: post.summary,
+          datePublished: iso(post.publishDate),
+          dateModified: iso(post.publishDate),
+          inLanguage: "en",
+          url,
+          mainEntityOfPage: url,
+          image: OG_IMAGE.url,
+          author: { "@id": `${site.url}/#person`, "@type": "Person", name: site.name, url: abs("/") },
+          publisher: { "@id": `${site.url}/#person` },
+          articleSection: post.category,
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: abs("/") },
+            { "@type": "ListItem", position: 2, name: "Writing", item: abs("/blog/") },
+            { "@type": "ListItem", position: 3, name: cleanTitle(post.title), item: url },
+          ],
+        }}
+      />
+      <article className="wrap">
+        <div className="page-top">
+          <Link className="back" href="/blog/">← All articles</Link>
+          <div className="label" style={{ marginTop: 18 }}>{post.category} · {post.readTime}</div>
+          <h1>{post.title}</h1>
+          <p className="muted" style={{ margin: 0, fontSize: 15 }}>
+            By {site.name} · <time dateTime={iso(post.publishDate)}>{post.publishDate}</time>
+          </p>
         </div>
-      </main>
-      <Footer />
-    </>
+        <div className="prose" style={{ paddingBottom: 56 }}>{renderMarkdown(post.content)}</div>
+      </article>
+      <section className="wrap" aria-labelledby="more-h" style={{ borderTop: "1px solid var(--color-line)", padding: "56px 20px 96px" }}>
+        <h2 id="more-h" className="label">More writing</h2>
+        <div className="card-grid">
+          {others.map((p) => (
+            <article className="pcard" key={p.slug}>
+              <div className="meta">{p.category} · {p.readTime}</div>
+              <h3><Link href={`/blog/${p.slug}/`}>{cleanTitle(p.title)}</Link></h3>
+              <p>{p.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
