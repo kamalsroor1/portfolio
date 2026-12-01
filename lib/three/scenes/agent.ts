@@ -5,7 +5,7 @@ import { GOLD, clamp01, easeIO, palette, tag } from "../helpers";
 const NAMES = ["01 · LISTEN", "02 · TRANSCRIBE", "03 · DRAFT", "04 · ACT"];
 const SUBS = ["doctor–patient video call", "realtime speech-to-text", "structured medical report", "tool calls → clinic system"];
 
-/** #1 Awafi: listen → transcribe → draft → act, looping every 9 s. */
+/** #1 clinic agent: listen → transcribe → draft → act, looping every 9 s. */
 export function agentScene({ scene, camera, reduce }: SceneContext): SceneApi {
   const { dim, gold, ink } = palette;
   camera.position.set(0, 0, 10.6);

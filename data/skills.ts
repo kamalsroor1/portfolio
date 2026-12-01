@@ -11,7 +11,7 @@ export const toolbox: ToolGroup[] = [
   { title: "Build", items: ["PHP 8 / Laravel · Livewire", "Python / FastAPI", "Node / NestJS · TypeScript", "Vue · Nuxt · React", "Zend Framework (legacy)"] },
   { title: "Data", items: ["MySQL", "PostgreSQL · JSONB", "Redis (cache, queues)", "MongoDB", "Prisma · Eloquent"] },
   { title: "Ship", items: ["Docker · GitHub Actions", "Nginx · Linux · AWS", "Android (Capacitor)", "Electron", "Kubernetes (basics)"] },
-  { title: "Integrate", items: ["Banks & gateways (KSA + Egypt)", "Government APIs", "Meta / WhatsApp", "ETA e-invoicing", "WebSockets · webhooks"] },
+  { title: "Integrate", items: ["Banks & gateways (KSA + Egypt)", "Shipping APIs", "Meta / WhatsApp", "ETA e-invoicing", "WebSockets · webhooks"] },
   { title: "AI", items: ["OpenAI API & Realtime", "RAG · pgvector", "LangChain", "AI-assisted testing", "Claude Code"] },
 ];
 
@@ -23,4 +23,4 @@ export const practices = [
   "Agile / Scrum · mentoring",
 ];
 
-export const domains = ["FinTech", "E-commerce", "Logistics", "Government", "ERP & retail", "Healthcare AI"];
+export const domains = ["FinTech", "E-commerce", "Logistics", "Multi-tenant SaaS", "ERP & retail", "Healthcare AI"];

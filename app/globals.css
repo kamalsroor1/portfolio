@@ -237,6 +237,13 @@ html:not(.webgl) .timeline li { color: var(--color-ink-2); }
 .post h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
 .post p { font-size: 15px; color: var(--color-mute); line-height: 1.55; margin: 0; }
 .post .go { margin-top: auto; padding-top: 18px; font-size: 14.5px; color: var(--color-gold); font-weight: 600; }
+.li-post .li-text { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--color-ink-2); white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; line-clamp: 8; overflow: hidden; }
+.li-post .li-text:lang(ar) { font-family: system-ui, "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; line-height: 1.85; }
+.li-post.full .li-text { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+.li-post .go:hover { text-decoration: underline; }
+.li-img { display: block; width: 100%; height: auto; border-radius: 10px; margin-top: 18px; border: 1px solid var(--color-line); }
+.li-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: start; }
+.li-follow { margin-left: 22px; }
 .more { margin-top: 26px; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--color-ink-2); border-bottom: 1px solid var(--color-line); }
 
 /* ---------- contact + footer ---------- */
@@ -393,7 +400,7 @@ html.booted .boot, html:not(.js) .boot { display: none; }
   .stat:nth-child(n + 3) { border-bottom: 0; }
   .stat b { font-size: 24px; }
   .stat span { font-size: 13.5px; }
-  .steps, .cases, .oss, .integr, .posts, .more-projects, .card-grid, .creds { grid-template-columns: 1fr; }
+  .steps, .cases, .oss, .integr, .posts, .li-list, .more-projects, .card-grid, .creds { grid-template-columns: 1fr; }
   .case { padding: 22px; }
   .case.feature, .case.wide { grid-template-columns: 1fr; gap: 20px; }
   .case h3, .case.feature h3 { font-size: 23px; }
@@ -413,9 +420,14 @@ html.booted .boot, html:not(.js) .boot { display: none; }
   .pipe3d { height: 260px; }
   .name3d { height: 140px; }
   .bg3d { display: none; }
-  .chat-fab { right: 14px; bottom: 14px; height: 46px; padding: 0 14px 0 9px; font-size: 14px; }
-  .chat-fab .fab-long { display: none; }
-  .chat { inset: auto 0 0 0; width: auto; max-height: 88dvh; border-radius: 18px 18px 0 0; border-left: 0; border-right: 0; border-bottom: 0; padding-bottom: env(safe-area-inset-bottom); }
+  .chat-fab { right: 14px; bottom: 14px; width: 48px; height: 48px; padding: 0; justify-content: center; transition: opacity 0.2s, transform 0.2s, visibility 0.2s; }
+  .chat-fab .fab-text { display: none; }
+  .chat-fab.fab-later { opacity: 0; transform: translateY(12px); visibility: hidden; }
+  /* Shorter home page on phones: in-section 3D illustrations are decorative (the hero globe and name wall stay),
+     and the LinkedIn / Writing strips show fewer cards (each has an "All …" link). */
+  main .case .scene3d, #how .scene3d, #integrations .scene3d, #toolbox .scene3d, #story .scene3d { display: none; }
+  .li-posts .li-post:nth-child(n+4), #writing .posts .post:nth-child(n+3) { display: none; }
+  .chat { inset: auto 0 0 0; width: auto; max-height: 62dvh; border-radius: 18px 18px 0 0; border-left: 0; border-right: 0; border-bottom: 0; padding-bottom: env(safe-area-inset-bottom); }
   .fde .contact h2 { font-size: 32px; }
   .contact .row { flex-direction: column; gap: 0; }
   .site-footer .wrap { flex-direction: column; align-items: flex-start; }

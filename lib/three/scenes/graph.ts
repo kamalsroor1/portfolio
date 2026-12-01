@@ -5,7 +5,7 @@ import { GOLD, pill } from "../helpers";
 const NODES: [string, string][] = [
   ["Al Rajhi Bank", "KSA"], ["Riyad Bank", "KSA"], ["Moyasar", "KSA"], ["Tamara", "KSA"], ["Tabby", "KSA"], ["Tap", "KSA"],
   ["Paymob", "EG"], ["Fawry", "EG"], ["Stripe 3DS", "G"], ["PayPal", "G"], ["ETA e-invoice", "EG"],
-  ["Gov APIs", "KSA"], ["WhatsApp / Meta", "G"], ["Aramex", "G"], ["SMS", "G"], ["OpenAI", "G"],
+  ["WhatsApp / Meta", "G"], ["Aramex", "G"], ["SMS", "G"], ["OpenAI", "G"],
 ];
 
 /** Integrations graph: one core system, everything it talks to. Pulses travel in / out on each link. */

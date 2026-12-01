@@ -6,11 +6,11 @@ export const site = {
   url: "https://kamal-sroor.online",
   name: "Kamal Sroor",
   fullName: "Kamal Salah Sroor",
-  jobTitle: "Forward Deployed Engineer",
-  tagline: "Forward Deployed Engineer · Backend & AI",
-  title: "Kamal Sroor — Forward Deployed Engineer",
+  jobTitle: "Senior Backend & Forward Deployed Engineer",
+  tagline: "Senior Backend & Forward Deployed Engineer",
+  title: "Kamal Sroor — Senior Backend & Forward Deployed Engineer",
   description:
-    "Forward Deployed Engineer in Cairo with 7+ years building Laravel and FastAPI backends and AI agents for companies in Egypt and Saudi Arabia.",
+    "Senior Backend & Forward Deployed Engineer in Cairo. 7+ years building Laravel and FastAPI backends for companies in Egypt and Saudi Arabia, and now AI agents in production.",
   location: { city: "Cairo", country: "Egypt", countryCode: "EG", timezone: "UTC+2" },
   email: "kamal.s.sroor@gmail.com",
   phone: "+20 101 231 6954",
@@ -18,14 +18,14 @@ export const site = {
   github: "https://github.com/kamalsroor1",
   githubOld: "https://github.com/kamalsroor",
   linkedin: "https://www.linkedin.com/in/kamal-sroor/",
-  cvUrl: "https://drive.google.com/file/d/1tsFAh_E2qMP1FzHO3a_T-bpTGFnT_sQ4/view?usp=sharing",
-  status: "Open to roles · Remote or KSA / UAE / Qatar",
+  cvUrl: "/cv/Kamal-Sroor-CV.pdf",
+  status: "Available in 15 days · Remote or KSA / UAE / Qatar",
 } as const;
 
 export const hero = {
   headline: ["I ship software", "inside", "real businesses."] as const,
-  sub: "I've spent 7+ years building backends and AI systems for companies in Egypt and Saudi Arabia, from government platforms to a clinic's AI agent. I start by sitting with the people who use the system. Then I build it, deploy it, and stay until it works.",
-  role: "Forward Deployed Engineer · Backend & AI · Laravel · FastAPI · Vue",
+  sub: "I've spent 7+ years building backends for companies in Egypt and Saudi Arabia, from e-commerce and SaaS platforms to ERPs, and now AI agents in production. I start by sitting with the people who use the system. Then I build it, deploy it, and stay until it works.",
+  role: "Senior Backend & Forward Deployed Engineer · Laravel · FastAPI · AI agents",
   quote: "I worked in a warehouse before I wrote production code. I've seen what one wrong stock number costs.",
 };
 
@@ -56,7 +56,7 @@ export const story = {
 export const facts = [
   { label: "Nationality", value: "Egyptian" },
   { label: "Based in", value: "Cairo, Egypt · UTC+2" },
-  { label: "Availability", value: "Immediately · full-time" },
+  { label: "Availability", value: "In 15 days · full-time" },
   { label: "Work", value: "Remote or relocate (KSA · UAE · Qatar)" },
   { label: "Languages", value: "Arabic (native) · English (advanced)" },
   { label: "Experience", value: "7+ years in production" },
@@ -81,5 +81,6 @@ export const nav = [
   { href: "/#story", label: "Story" },
   { href: "/#experience", label: "Experience" },
   { href: "/blog/", label: "Writing" },
+  { href: "/posts/", label: "Posts" },
   { href: "/#contact", label: "Contact" },
 ];

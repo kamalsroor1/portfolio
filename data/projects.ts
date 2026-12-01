@@ -226,7 +226,6 @@ export const projects: Project[] = [
     stack: ['Laravel', 'Voyager Admin', 'Vue.js', 'MySQL', 'Redis', 'Payment Gateways'],
     image: '/images/projects/superjet.jpg',
     featured: false,
-    liveUrl: 'https://www.superjet.com.eg/en',
     year: '2023',
   },
   {
@@ -258,7 +257,6 @@ export const projects: Project[] = [
     stack: ['Laravel API', 'Vue.js', 'MySQL', 'AWS S3', 'RESTful API'],
     image: '/images/projects/madariskm.jpg',
     featured: false,
-    liveUrl: 'https://www.madariskm.com/',
     year: '2023',
   },
   {
@@ -410,7 +408,6 @@ export const projects: Project[] = [
     stack: ['Laravel', 'OAuth2', 'MySQL', 'Redis', 'RESTful API'],
     image: '/images/myimage.png',
     featured: false,
-    liveUrl: 'https://theqa.app/',
     year: '2024',
   },
 ];
@@ -426,9 +423,9 @@ export const clientCards: { slug: string; name: string; blurb: string; label: st
   { slug: 'mapp-multi-tenant-ecommerce', name: 'Mapp', blurb: 'Multi-vendor e-commerce on a multi-tenant Laravel core', label: 'mapp.sa' },
   { slug: 'ettazenn-wellness-health-app', name: 'Ettazenn', blurb: 'Wellness app with wearable-device data', label: 'ettazenn.com' },
   { slug: 'reviewapp-sa', name: 'ReviewApp', blurb: 'Reviews platform for Saudi brands', label: 'reviewapp.sa' },
-  { slug: 'theqa-qa-platform', name: 'Theqa', blurb: 'QA platform with OAuth2 and high-load APIs', label: 'theqa.app' },
-  { slug: 'superjet-egypt-booking', name: 'Superjet Egypt', blurb: 'Bus booking engine for a national transport company', label: 'superjet.com.eg' },
-  { slug: 'madariskm-lms', name: 'Madariskm', blurb: 'School management and learning platform (LMS)', label: 'madariskm.com' },
+  { slug: 'theqa-qa-platform', name: 'Theqa', blurb: 'QA platform with OAuth2 and high-load APIs', label: 'Case study' },
+  { slug: 'superjet-egypt-booking', name: 'Superjet Egypt', blurb: 'Bus booking engine for a national transport company', label: 'Case study' },
+  { slug: 'madariskm-lms', name: 'Madariskm', blurb: 'School management and learning platform (LMS)', label: 'Case study' },
   { slug: 'wsa-elite-freight-network', name: 'WSA Elite', blurb: 'Network portal for freight forwarders', label: 'wsa-elite.com' },
   { slug: 'gaseel-express', name: 'Gaseel Express', blurb: 'On-demand laundry booking API', label: 'gaseelexpress.sa' },
   { slug: 'abudiyab-rent-a-car', name: 'Abudiyab Rent A Car', blurb: 'Rental booking with dynamic pricing and bank payments', label: 'KSA' },
@@ -436,5 +433,8 @@ export const clientCards: { slug: string; name: string; blurb: string; label: st
   { slug: 'persona-international', name: 'Persona International', blurb: 'Skills assessment and training platform', label: 'personainternational.com' },
 ];
 
-/** Everything not in the client grid — shown as the compact "More projects" list. */
+/** Client tiles shown on the home page (the full list lives on /projects/). */
+export const HOME_CLIENTS = ['al-taawoun-fc-portal', 'mapp-multi-tenant-ecommerce', 'ettazenn-wellness-health-app', 'reviewapp-sa', 'wsa-elite-freight-network', 'gaseel-express'];
+
+/** Everything not in the client grid. */
 export const moreProjects = () => projects.filter((p) => p.slug !== 'erp-copilot' && !clientCards.some((c) => c.slug === p.slug));

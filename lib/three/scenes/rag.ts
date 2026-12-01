@@ -3,7 +3,7 @@ import type { SceneApi, SceneContext } from "../engine";
 import { GOLD, clamp01, easeIO, palette } from "../helpers";
 import { ragBus } from "../../chat/ragBus";
 
-const IDLE = "140 chunks indexed · CV, case studies, articles";
+const IDLE = "Answers come from my CV, case studies and articles";
 
 /** #4 RAG inside the chat: the question flies into the chunk cloud and links to its nearest 3 chunks. */
 export function ragScene({ scene, camera, reduce, wake }: SceneContext): SceneApi {
@@ -98,7 +98,7 @@ export function ragScene({ scene, camera, reduce, wake }: SceneContext): SceneAp
       const text = e < 0.6
         ? "embedding the question…"
         : e < 4.4
-          ? found ? "top 3 of 140 chunks → answer with source" : "no chunk is close enough → refuse to guess"
+          ? found ? "matched a topic → answer with its source" : "not in my documents → no guessing"
           : IDLE;
       if (text !== lastCap) {
         const el = cap();

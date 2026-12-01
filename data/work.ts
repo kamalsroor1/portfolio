@@ -1,7 +1,7 @@
 /** Case studies, the FDE loop, integrations, experience and open source. */
 
 export interface CaseStudy {
-  id: "awafi" | "erp" | "ibraa" | "copilot" | "migration";
+  id: "clinic" | "erp" | "ibraa" | "copilot" | "migration";
   /** Shown as a badge, e.g. work that is still being built. */
   status?: string;
   /** Small always-visible flow diagram (text). */
@@ -20,8 +20,8 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
-    id: "awafi",
-    meta: "Awafi Clinic · Saudi Arabia · 2026 → now",
+    id: "clinic",
+    meta: "Healthcare client · Saudi Arabia · 2026",
     title: "An AI agent that writes up doctor consultations",
     problem: "Doctors spent about 30 minutes documenting every video consultation.",
     built:
@@ -39,24 +39,22 @@ export const caseStudies: CaseStudy[] = [
     built:
       "I sat with owners and operations teams, mapped how the work actually runs, and took each system from requirements to production.",
     builtLabel: "What I did",
-    confirm: "TODO [CONFIRM]: one headline client example — client type + what changed.",
     tags: ["Laravel", "MySQL", "Vue", "Direct client work"],
   },
   {
     id: "ibraa",
-    meta: "Baraa Solutions · 2026 → now",
+    meta: "Own product · 2026 → now",
     title: "Ibraa: an ERP and POS for retail shops",
     problem:
       "Small shops often run sales, stock and cash on paper or Excel, so owners find out about losses late. The first version ran in a real coffee shop before it became a product.",
     built:
       "A multi-tenant SaaS with one database per shop. It has a POS on web, Android and desktop; stock with locked movements; treasury; cashier shifts with blind cash counts; offline mode; Bluetooth receipt printers; and self-signup with a free plan.",
     builtLabel: "What I built",
-    confirm: "TODO [CONFIRM]: coffee-shop wording + a number (invoices/day or months live).",
     tags: ["Laravel 13", "Vue 3", "Capacitor", "Electron", "Multi-tenancy", "Playwright"],
   },
   {
     id: "copilot",
-    meta: "Baraa Solutions · Ibraa · 2026",
+    meta: "Ibraa · 2026",
     status: "In progress · week 1 of 4",
     title: "ERP Copilot: ask a shop's ERP in Arabic or English",
     problem:
@@ -91,11 +89,11 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const alsoShipped =
-  "Jarvis, a Meta/WhatsApp support platform (Developer Network) · Saudi government platforms at 10k+ daily users (Ibtikarat) · Stripe 3-D Secure and a 3s → 1.5s page load (Pyramids Freight)";
+  "Jarvis, a Meta/WhatsApp support platform (Developer Network) · Saudi SaaS and e-commerce platforms at 10k+ daily users (Ibtikarat) · Stripe 3-D Secure and a 3s → 1.5s page load (Pyramids Freight)";
 
 export const steps = [
   { n: "01", title: "Sit with the business", text: "Owners, cashiers, warehouse staff, doctors. I map how the work really runs, including what nobody wrote down." },
-  { n: "02", title: "Build what fits", text: "Laravel, FastAPI, Vue, NestJS. Integrations are routine: 10 banks and gateways across KSA and Egypt, government APIs, WhatsApp." },
+  { n: "02", title: "Build what fits", text: "Laravel, FastAPI, Vue, NestJS. Integrations are routine: 10 banks and gateways across KSA and Egypt, shipping APIs, WhatsApp." },
   { n: "03", title: "Deploy where it's used", text: "Their servers, their Android POS, their printers, their data. Migrations that lose nothing." },
   { n: "04", title: "Own the outcome", text: "I stay after launch to fix things and measure what happens. Software nobody uses is just a cost." },
 ];
@@ -103,7 +101,7 @@ export const steps = [
 export const integrations = [
   { title: "Banks & payments · KSA", items: ["Al Rajhi Bank", "Riyad Bank", "Moyasar", "Tap Payments", "Tamara (BNPL)", "Tabby (BNPL)", "Mastercard"] },
   { title: "Payments · Egypt & global", items: ["Paymob", "Fawry", "Stripe 3-D Secure", "PayPal", "Idempotent webhooks"] },
-  { title: "Government, ops & messaging", items: ["Saudi government APIs (5+)", "ETA e-invoicing", "Meta / WhatsApp", "Aramex & shipping", "SMS gateways", "ERP order & stock sync"] },
+  { title: "Ops, shipping & messaging", items: ["ETA e-invoicing", "Meta / WhatsApp", "Aramex & shipping", "SMS gateways", "ERP order & stock sync"] },
 ];
 
 export interface Role {
@@ -117,14 +115,9 @@ export interface Role {
 
 export const experience: Role[] = [
   {
-    when: "Jul 2026 → now", title: "Senior Backend & AI Engineer", company: "Awafi Clinic", where: "KSA · remote, part-time",
-    summary: "AI consultation agent (realtime speech-to-text, medical report, tool calls), a RAG assistant over clinic documents, and the FastAPI + Laravel architecture behind them.",
-    tags: ["Python", "FastAPI", "OpenAI Realtime", "LangChain", "pgvector", "Laravel"],
-  },
-  {
-    when: "2026 → now", title: "Founder & Engineer", company: "Baraa Solutions", where: "Cairo",
-    summary: "Ibraa, an ERP/POS for retail shops: web, Android and desktop POS on a multi-tenant Laravel core. Now building ERP Copilot (in progress), an MCP server and agent that answers owners' questions from live ERP data.",
-    tags: ["Laravel 13", "Vue 3", "Capacitor", "Electron", "stancl/tenancy", "MCP"],
+    when: "Jul → Sep 2026", title: "Senior Backend Engineer", company: "SDC App", where: "KSA · remote",
+    summary: "Backend for SDC, a Saudi loyalty and discounts platform: one Laravel monolith behind the mobile apps, website, HR corporate portal and Nova back-office. Built cross-app account transfer (OTP, subscription handover), HR portal analytics, the V3 merchant profile and promo-code rules across marketplace, cart and HR gifting.",
+    tags: ["Laravel", "Laravel Nova", "MySQL", "REST APIs", "PHPStan", "Claude Code"],
   },
   {
     when: "Jun 2025 → Jul 2026", title: "Senior Backend Engineer", company: "E2E County", where: "Cairo",
@@ -133,7 +126,7 @@ export const experience: Role[] = [
   },
   {
     when: "Aug 2023 → Jun 2025", title: "Senior Backend Engineer", company: "Ibtikarat", where: "Riyadh · remote",
-    summary: "Saudi government digital-transformation platforms at 10k+ daily users. Built the multi-tenant SaaS core with Laravel + Livewire and integrated 5+ government APIs.",
+    summary: "Backend architecture for Saudi client SaaS and e-commerce platforms at 10k+ daily users. Built the multi-tenant SaaS core with Laravel + Livewire and integrated 5+ third-party APIs.",
     tags: ["Laravel", "Livewire", "MySQL", "Redis", "Multi-tenancy", "Security"],
   },
   {

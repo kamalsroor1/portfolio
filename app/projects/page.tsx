@@ -6,7 +6,7 @@ import { FilterList } from "@/components/fde/FilterList";
 
 export const metadata: Metadata = pageMeta({
   title: "Projects & case studies",
-  description: `${projects.length} production projects by Kamal Sroor — SaaS, e-commerce, logistics, government and ERP backends across Saudi Arabia and Egypt.`,
+  description: `${projects.length} case studies by Kamal Sroor: SaaS, e-commerce, logistics and ERP backends across Saudi Arabia and Egypt.`,
   path: "/projects/",
 });
 
@@ -24,7 +24,7 @@ export default function ProjectsPage() {
         <Link className="back" href="/">← Home</Link>
         <div className="label" style={{ marginTop: 18 }}>Projects</div>
         <h1>Shipped for clients and for myself.</h1>
-        <p className="lead">{projects.length} projects — each page covers the problem, what I built and what changed.</p>
+        <p className="lead">{projects.length} case studies. Each page covers the problem, what I built and what changed.</p>
       </div>
       <FilterList
         mode="groups"

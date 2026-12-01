@@ -282,7 +282,7 @@ $request->validate([
     `
   },
   {
-    slug: 'winged-dragon-software-engineer-20-steps',
+    slug: '20-steps-to-a-stronger-engineer', // was winged-dragon-software-engineer-20-steps (301 in public/.htaccess)
     title: '20 steps to becoming a stronger software engineer',
     summary: 'My 20-step roadmap for software engineers: computer and OS basics, databases, OOP, design patterns, architecture, CI/CD, Git and using AI well.',
     category: 'architecture',

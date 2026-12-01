@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { getChatProvider, demoWillFind, type ChatTurn } from "@/lib/chat/provider";
 import { ragBus } from "@/lib/chat/ragBus";
+import { track } from "@/lib/notify";
 
 interface Msg {
   id: number;
@@ -15,13 +16,21 @@ interface Msg {
 const SUGGESTIONS = ["What AI systems has he shipped?", "Which payment gateways?", "Is he available to relocate?", "Why Forward Deployed?"];
 const provider = getChatProvider();
 
-/** "Ask my AI about me" — demo answers today, a real RAG endpoint later (see lib/chat/provider.ts). */
+/** "Ask about me": pre-written answers from the CV today (see lib/chat/provider.ts). */
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([
     { id: 0, who: "bot", text: "Hi! I answer questions about Kamal's work, using only his CV, case studies and articles. What would you like to know?" },
   ]);
   const [busy, setBusy] = useState(false);
+  // On phones the button stays out of the way until the visitor scrolls past the hero (CSS applies it on mobile only).
+  const [pastHero, setPastHero] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setPastHero(scrollY > innerHeight * 0.6);
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
   const inputRef = useRef<HTMLInputElement>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -71,20 +80,20 @@ export function ChatWidget() {
 
   return (
     <>
-      <button ref={fabRef} type="button" className="chat-fab" aria-expanded={open} aria-controls="chat" onClick={() => setOpen((o) => !o)}>
-        <span className="dot" aria-hidden="true"><i /></span><span>Ask my AI<span className="fab-long"> about me</span></span>
+      <button ref={fabRef} type="button" className={pastHero || open ? "chat-fab" : "chat-fab fab-later"} aria-label="Ask about me" aria-expanded={open} aria-controls="chat" onClick={() => { if (!open) track("chat"); setOpen((o) => !o); }}>
+        <span className="dot" aria-hidden="true"><i /></span><span className="fab-text" aria-hidden="true">Ask about me</span>
       </button>
       <div ref={dialogRef} tabIndex={-1} className={open ? "chat open" : "chat"} id="chat" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden={!open}>
         <div className="chat-head">
           <div>
             <h2 id="chat-title">Kamal&apos;s AI assistant</h2>
-            <p>RAG over my CV, projects and articles</p>
+            <p>Quick answers from my CV, projects and articles</p>
           </div>
           <button type="button" aria-label="Close chat" onClick={() => { setOpen(false); fabRef.current?.focus(); }}>×</button>
         </div>
         <div className="rag-wrap" aria-hidden="true">
           <canvas className="scene3d rag3d" data-scene="rag" />
-          <div className="rag-cap" data-rag-cap="">140 chunks indexed · CV, case studies, articles</div>
+          <div className="rag-cap" data-rag-cap="">Answers come from my CV, case studies and articles</div>
         </div>
         <div className="msgs" ref={listRef} aria-live="polite">
           {msgs.map((m) => (
@@ -110,7 +119,7 @@ export function ChatWidget() {
           <input id="chat-in" ref={inputRef} placeholder="Ask about Kamal's experience…" autoComplete="off" enterKeyHint="send" maxLength={300} />
           <button type="submit" aria-label="Send question" disabled={busy}>→</button>
         </form>
-        {provider.demo && <p className="note">Demo — answers are canned. The live version calls the real RAG service.</p>}
+        {provider.demo && <p className="note">Pre-written answers from my CV and case studies. For anything else, ask me directly.</p>}
       </div>
     </>
   );

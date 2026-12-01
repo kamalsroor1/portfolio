@@ -3,7 +3,7 @@ import Link from "next/link";
 import { site, hero, proof, story, facts, education, certifications } from "@/data/site";
 import { caseStudies, alsoShipped, steps, integrations, experience, openSource, type CaseStudy } from "@/data/work";
 import { toolbox, practices, domains } from "@/data/skills";
-import { clientCards, moreProjects } from "@/data/projects";
+import { clientCards, projects, HOME_CLIENTS } from "@/data/projects";
 import { blogPosts } from "@/data/blog";
 import { CvLink } from "./CvLink";
 import { GithubIcon, LinkedinIcon, MailIcon, WhatsappIcon } from "./Icons";
@@ -52,7 +52,7 @@ export function Hero() {
             sizes="(max-width: 760px) 280px, 430px"
             width={842}
             height={1264}
-            alt="Portrait of Kamal Sroor, Forward Deployed Engineer"
+            alt="Portrait of Kamal Sroor, Senior Backend & Forward Deployed Engineer"
             fetchPriority="high"
             decoding="async"
           />
@@ -77,7 +77,7 @@ export function Proof() {
 
 export function Work() {
   const byId = (id: CaseStudy["id"]) => caseStudies.find((c) => c.id === id)!;
-  const [awafi, erp, ibraa, copilot, mig] = (["awafi", "erp", "ibraa", "copilot", "migration"] as const).map(byId);
+  const [clinic, erp, ibraa, copilot, mig] = (["clinic", "erp", "ibraa", "copilot", "migration"] as const).map(byId);
   return (
     <section id="work" aria-labelledby="work-h">
       <div className="wrap">
@@ -87,11 +87,11 @@ export function Work() {
         <div className="cases">
           <article className="rv case feature">
             <div>
-              <div className="meta">{awafi.meta}</div>
-              <h3>{awafi.title}</h3>
-              <Psr c={awafi} />
-              {awafi.result && <div className="result"><div className="big">{awafi.result.value}<small>{awafi.result.caption}</small></div></div>}
-              <Tags items={awafi.tags} />
+              <div className="meta">{clinic.meta}</div>
+              <h3>{clinic.title}</h3>
+              <Psr c={clinic} />
+              {clinic.result && <div className="result"><div className="big">{clinic.result.value}<small>{clinic.result.caption}</small></div></div>}
+              <Tags items={clinic.tags} />
             </div>
             <canvas className="scene3d agent3d" data-scene="agent" aria-hidden="true" />
             <ol className="flow" aria-label="How the agent works">
@@ -106,7 +106,6 @@ export function Work() {
             <div className="meta">{erp.meta}</div>
             <h3>{erp.title}</h3>
             <Psr c={erp} />
-            {erp.confirm && <p className="todo">{erp.confirm}</p>}
             <Tags items={erp.tags} />
           </article>
 
@@ -114,7 +113,6 @@ export function Work() {
             <div className="meta">{ibraa.meta}</div>
             <h3>{ibraa.title}</h3>
             <Psr c={ibraa} />
-            {ibraa.confirm && <p className="todo">{ibraa.confirm}</p>}
             <canvas className="scene3d pos3d" data-scene="pos" role="img" aria-label="A product is scanned: stock on the shelf drops, the till total rises, a receipt prints" />
             <Tags items={ibraa.tags} />
           </article>
@@ -154,29 +152,21 @@ export function Work() {
 }
 
 export function Clients() {
-  const more = moreProjects();
+  const cards = HOME_CLIENTS.map((slug) => clientCards.find((c) => c.slug === slug)).filter((c) => !!c);
   return (
     <section id="clients" aria-labelledby="clients-h">
       <div className="wrap">
         <div className="label">Shipped for clients</div>
         <h2 id="clients-h" className="rv">Live products with my backend behind them.</h2>
-        <p className="lead">Built while employed or freelancing — most of them in production today across Saudi Arabia and Egypt.</p>
+        <p className="lead">Built while employed or freelancing, in production across Saudi Arabia and Egypt.</p>
         <div className="rv clients">
-          {clientCards.map((c) => (
+          {cards.map((c) => (
             <Link key={c.slug} href={`/projects/${c.slug}/`}>
               <b>{c.name}</b><span>{c.blurb}</span><i>{c.label}</i>
             </Link>
           ))}
         </div>
-        <h3 className="label" style={{ marginTop: 48 }}>More projects</h3>
-        <ul className="more-projects">
-          {more.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/projects/${p.slug}/`}><b>{p.title}</b><span>{p.shortDescription}</span></Link>
-            </li>
-          ))}
-        </ul>
-        <Link className="more" href="/projects/">All {clientCards.length + more.length} case studies →</Link>
+        <Link className="more" href="/projects/">See all {projects.length} case studies →</Link>
       </div>
     </section>
   );
@@ -206,8 +196,8 @@ export function Integrations() {
       <div className="wrap">
         <div className="label">Integrations</div>
         <h2 id="int-h" className="rv">Most of forward-deployed work is connecting to what&apos;s already there.</h2>
-        <p className="lead">Banks, payment gateways, government systems and messaging — integrated in production across Saudi Arabia and Egypt.</p>
-        <canvas className="scene3d graph3d" data-scene="graph" role="img" aria-label="Diagram: one core system connected to banks, payment gateways, government APIs and messaging" />
+        <p className="lead">Banks, payment gateways, shipping and messaging — integrated in production across Saudi Arabia and Egypt.</p>
+        <canvas className="scene3d graph3d" data-scene="graph" role="img" aria-label="Diagram: one core system connected to banks, payment gateways, shipping APIs and messaging" />
         <div className="rv integr">
           {integrations.map((g) => (
             <div key={g.title}>
@@ -332,8 +322,8 @@ export function Contact({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
     <section id="contact" className="contact" aria-labelledby="contact-h">
       <div className="wrap">
         <div className="label">Contact</div>
-        <H id="contact-h" className={headingLevel === 1 ? "contact-h1" : "rv"}>Hiring a Forward Deployed or Solutions Engineer?</H>
-        <p className="lead">I&apos;m open to full-time roles — remote, or on-site in KSA, UAE or Qatar. Available immediately.</p>
+        <H id="contact-h" className={headingLevel === 1 ? "contact-h1" : "rv"}>Hiring a Senior Backend or Forward Deployed Engineer?</H>
+        <p className="lead">I&apos;m open to full-time roles: remote, or on-site in KSA, UAE or Qatar. Available in 15 days.</p>
         <div className="cta">
           <a className="btn primary" href={`mailto:${site.email}`}>Email me</a>
           <a className="btn" href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
