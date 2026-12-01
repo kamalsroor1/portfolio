@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/fde/SiteFooter";
 import { ChatWidget } from "@/components/fde/ChatWidget";
 import { Enhancements } from "@/components/fde/Enhancements";
 import { VisitorTracker } from "@/components/ui/VisitorTracker";
+import { trackerScript } from "@/lib/notify";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-jetbrains", display: "swap", preload: false });
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   authors: [{ name: site.name, url: abs("/") }],
   creator: site.name,
   keywords: [
-    "Kamal Sroor", "Forward Deployed Engineer", "Solutions Engineer", "Backend Engineer", "AI Engineer",
+    "Kamal Sroor", "Senior Backend Engineer", "Forward Deployed Engineer", "Solutions Engineer", "Backend Engineer", "AI Engineer",
     "Laravel", "FastAPI", "NestJS", "AI agents", "RAG", "ERP", "Cairo", "Egypt", "Saudi Arabia",
   ],
   manifest: "/manifest.json",
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" dir="ltr" className={`${inter.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: trackerScript }} />
         <JsonLd data={{ "@context": "https://schema.org", "@graph": [personLd, websiteLd] }} />
       </head>
       <body>
