@@ -1,17 +1,35 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { nav, site } from "@/data/site";
 import { CvLink } from "./CvLink";
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    // Full-screen menu: lock the page behind it, move focus in, close on Esc or when the layout turns desktop.
+    const prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    menuRef.current?.querySelector<HTMLElement>("a")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        btnRef.current?.focus();
+      }
+    };
+    const mq = matchMedia("(min-width: 1081px)");
+    const onWide = () => mq.matches && setOpen(false);
     addEventListener("keydown", onKey);
-    return () => removeEventListener("keydown", onKey);
+    mq.addEventListener("change", onWide);
+    return () => {
+      document.documentElement.style.overflow = prevOverflow;
+      removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onWide);
+    };
   }, [open]);
 
   return (
@@ -30,6 +48,7 @@ export function SiteNav() {
           </div>
           <CvLink className="btn sm primary nav-cta" />
           <button
+            ref={btnRef}
             type="button"
             className="menu-btn"
             aria-expanded={open}
@@ -43,7 +62,7 @@ export function SiteNav() {
           </button>
         </div>
       </nav>
-      <div id="mobile-menu" className={open ? "mobile-menu open" : "mobile-menu"} hidden={!open}>
+      <div ref={menuRef} id="mobile-menu" className={open ? "mobile-menu open" : "mobile-menu"} hidden={!open}>
         {nav.map((l) => (
           <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>
         ))}
