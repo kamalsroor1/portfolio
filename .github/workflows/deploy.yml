@@ -4,13 +4,17 @@ on:
   push:
     branches:
       - main # قم بتغييرها إلى master إذا كان هذا هو فرعك الرئيسي
+  # Daily check for new LinkedIn posts (04:00 UTC = 06:00/07:00 Cairo). Deploys only if posts changed.
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'schedule' }} # a daily run never interrupts a deploy
 
 jobs:
   build-and-deploy:
@@ -29,12 +33,34 @@ jobs:
       - name: Install Dependencies
         run: npm install --legacy-peer-deps
 
+      - name: Refresh LinkedIn posts
+        id: linkedin
+        # Keeps the committed posts if the secret is missing or the request fails; never blocks a deploy.
+        continue-on-error: true
+        run: |
+          node scripts/linkedin-sync.mjs
+          if git status --porcelain -- data/linkedin-posts.json public/images/linkedin | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+
+      - name: Stop scheduled run when nothing changed
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ steps.linkedin.outputs.changed }}" != "true" ]; then
+            echo "No new LinkedIn posts; skipping build and deploy."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build and Export Static Site
+        if: steps.gate.outputs.skip != 'true'
         run: npx next build --webpack
         env:
           NEXT_TELEMETRY_DISABLED: 1
 
       - name: Deploy to Hostinger via FTPS
+        if: steps.gate.outputs.skip != 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: '145.79.20.98'

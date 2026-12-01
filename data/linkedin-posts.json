@@ -1,0 +1,396 @@
+{
+  "updatedAt": "2026-12-01T18:59:04.974Z",
+  "profile": "https://www.linkedin.com/in/kamal-sroor/",
+  "hidden": [
+    "7530789214662352896",
+    "7530985645435944960",
+    "7530986809342742528",
+    "7531140349931704320",
+    "7531172626615017472",
+    "7531960296450478080"
+  ],
+  "posts": [
+    {
+      "id": "7533500248065810433",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533500248065810433/",
+      "date": "2026-12-01T12:00:24.805Z",
+      "text": "لو عايز تبقى Backend Engineer بيتعين في شغل الـAI، ابدأ بـ3 حاجات مش بـ3 كورسات.\n\n١- اعمل API بسيط بيكلّم موديل، وحط عليه timeout و retry.\n٢- سجّل كل request ورد في log تقدر ترجع له.\n٣- جرّب تبعتله input غلط وشوف بيحصل إيه.\n\nالحاجات دي هي اللي بتفرق في الـproduction.\nأنت بدأت بإيه؟\n#Backend #AIEngineering #FDE #Laravel #Python #مبرمجين",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7533500248065810433.webp",
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "id": "7533137849936883713",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533137849936883713/",
+      "date": "2026-11-30T12:00:22.358Z",
+      "text": "اللي كتب الكود هو اللي يعرف القرارات والسبب، بس هو أبعد واحد يحس بمشاكل اللي جاي يقرأ.\n\nاللي هيستخدمه هو اللي هيكتشف الفجوات، بس ميعرفش الإجابات.\n\nفي رأيي التوثيق زي الـAPI: له مالك مسؤول عنه، وله مستخدمين بيراجعوه. اللي كتب الكود يكتب، واللي هيستخدمه يراجع، والاتنين مسؤولين إنه يفضل صح.\n\nعندكم مين بيكتب ومين بيراجع؟\n\n#Documentation #DeveloperExperience #SoftwareEngineering",
+      "likes": 2,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7533137849936883713.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7532866218840600576",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532866218840600576/",
+      "date": "2026-11-29T18:01:00.458Z",
+      "text": "أي كود الـAI بيكتبه بيتنشر باسمك.\n\nالأداة بتقترح، بس اللي بيضغط merge وبيتحاسب على النتيجة هو المهندس. لو الحاجة كسرت في الإنتاج، مفيش حد هيسأل الموديل، هيسألك انت.\n\nوده اللي بيغير شغلنا فعلاً: مش سرعة الكتابة، لكن جودة التحقق. إنك تقرأ الكود وتفهم كل سطر قبل ما يدخل، وتسأل: لو المدخلات باظت، إيه أول حاجة هتكسر هنا؟\n\nإنت بتعمل إيه عشان تتأكد إن اللي هيتنشر فعلاً صح؟\n\n#AI #SoftwareEngineering #البرمجة",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7532866218840600576.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7532503724871569408",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532503724871569408/",
+      "date": "2026-11-28T18:00:35.161Z",
+      "text": "افتراض ساكت ممكن يوقّع سيستم كامل.\n\nالمنطق اللي قدامك ممكن يكون صح تماماً، والكود نظيف، والاختبارات خضرا. وبرضه الحاجة تكسر في الإنتاج، مش عشان المنطق، لكن عشان افتراض مكتوبش في حتة: إن العملة دايماً جنيه، إن الرد بيرجع في ثانيتين، إن الـid ده مش بيتكرر، إن الـqueue مستحيل تمتلئ.\n\nالافتراض بيفضل صح شهور. وبعدها حاجة واحدة تتغير، والكود \"الصح\" يطلع نتايج غلط بثقة.\n\nمن أبسط الدفاعات: شرط واضح في البداية، أو رفض معلن بدل السكوت. التعليق وحده بيفكّر، بس مبيمنعش، فالأحسن إن كسر الافتراض يطلع صوت عالي في اللوج، مش نتيجة هادية غلط.\n\nإيه افتراض ساكت كسر عندك قبل كده؟\n\n#SoftwareEngineering #BackendDevelopment #البرمجة",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7532503724871569408.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7532413162047057920",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532413162047057920/",
+      "date": "2026-11-28T12:00:43.301Z",
+      "text": "دي مش ثنائية زي ما شكلها.\n\nفي طريق في النص: تغيّر المعمارية تدريجياً، strangler pattern، وcharacterization tests تحمي السلوك الحالي قبل ما تلمس حاجة.\n\nالـrewrite الكامل مغري، بس الكود القديم مخبّي سنين من الـedge cases والـfixes، وممكن تخسرها وإنت مش واخد بالك.\n\nوالـrefactor اللي مالوش هدف بيتحول لتجميل شكلي.\n\nإيه اللي بيخليك تختار طريق عن التاني؟\n\n#Refactoring #LegacyCode #SoftwareEngineering",
+      "likes": 1,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7532413162047057920.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7532156331517116416",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532156331517116416/",
+      "date": "2026-11-27T19:00:10.131Z",
+      "text": "Can you replay a bad AI answer?\n\nA user says the answer was wrong. You open the logs. All you see is the final text.\n\nWithout the prompt version, the input, the retrieved context, the model and the tool calls, it is very hard to even understand what happened.\n\nEven with all of that, an exact replay is not guaranteed, because model outputs can vary between runs. But good logs let you investigate, test a fix against the same input, and see whether the problem was the prompt, the retrieval or a tool.\n\nWorth logging for every request:\n- prompt version\n- model and settings\n- input and retrieved context\n- tool calls\n- output, latency and cost\n\nRedact personal data before it is stored.\n\nWhat do you log today for your AI features?\n\n#AIEngineering #Observability #LLM",
+      "likes": 0,
+      "comments": 1,
+      "image": {
+        "src": "/images/linkedin/7532156331517116416.webp",
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "id": "7532112676592963584",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532112676592963584/",
+      "date": "2026-11-27T16:06:41.986Z",
+      "text": "الـcontext مش مساحة فاضية نملاها.\n\nسهل نحط كل حاجة في الـprompt: المستندات كلها، تاريخ المحادثة كلها، أي تفاصيل ممكن تنفع. الإحساس ده مريح، لأن ظاهرياً كده «مفيش حاجة ناقصة».\n\nبس الزيادة مش دايماً في صالحنا. أجزاء مش مرتبطة بالسؤال ممكن تقلل جودة الإجابة، وممكن ترفع التكلفة حسب الموديل وطريقة تسعيره، ولو عندك caching ممكن يخفف جزء من التكلفة دي.\n\nفالسؤال الحقيقي مش «نحط إيه كمان؟»، السؤال «إيه اللي يستاهل يدخل؟». استرجاع المعلومة المناسبة، ترتيبها، اختصارها، وميزانية واضحة للـcontext.\n\nالمساحة الكبيرة مش حل لو اللي جواها مش مضبوط.\n\nإنت بتحدد إيه اللي يدخل الـcontext إزاي؟\n\n#AIEngineering #ContextEngineering #الذكاء_الاصطناعي",
+      "likes": 2,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7532112676592963584.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7532065777827491840",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532065777827491840/",
+      "date": "2026-11-27T13:00:20.449Z",
+      "text": "Measure cost per task, not cost per token.\n\nA cheaper model can end up costing more overall.\n\nIf it needs more retries, longer prompts, or a human to fix its answers, the price per token tells you less than it seems to.\n\nOne simple way to compare models:\n- Pick around 20 real tasks from your own work.\n- Run each model on all of them.\n- Count the successes and the total cost.\n- Divide cost by successful tasks.\n\nThat number is a rough view of what you pay for one working result. A small sample will not be perfect, but it is closer to your reality than a price list.\n\nHow do you compare models today?\n\n#AIEngineering #LLM #SoftwareEngineering",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7532065777827491840.webp",
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "id": "7532050749418078209",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532050749418078209/",
+      "date": "2026-11-27T12:00:37.397Z",
+      "text": "أول رد فعل لما العميل يطلب حاجة شكلها غلط: اسأل نفسك، متأكد إنها هتضر، ولا أنت مش شايف قيمتها؟ العميل أحياناً شايف حاجة في شغله إنت ماتعرفهاش.\n\nولو بعد الفهم لسه شايف إنها غلط، الاعتراض المباشر أحسن من التنفيذ الساكت. بس بأسلوب: افهم المشكلة اللي ورا الطلب، غالباً هتلاقي حل تاني يحلها من غير ضرر.\n\nالتنفيذ الساكت بيخلّي العميل مبسوط النهارده، وبيخلي المنتج أسوأ باسمك بكرة.\n\nإزاي بتتصرف لما يحصل ده؟\n\n#SoftwareEngineering #ProductDevelopment #ClientWork",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7532050749418078209.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7532020882773266432",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532020882773266432/",
+      "date": "2026-11-27T10:01:56.634Z",
+      "text": "قبل ما نبني أي حاجة، فيه سؤالين بيفرقوا أكتر من أي اختيار تقني.\n\nالأول: مين عنده المشكلة فعلاً؟ بتحصل قد إيه؟ وبتكلّفه إيه وهي موجودة؟\n\nوالتاني: لو بنينا حل، هنعرف منين إنه نفع؟ إيه اللي المفروض يتغير في شغل الناس أو في الأرقام؟\n\nلو مفيش إجابة واضحة للاتنين، اللي بييجي بعد كده بيبقى تخمين. ممكن نسلّم feature شكلها كامل، ومحدش يستخدمها، ومحدش يعرف أصلًا لو نجحت ولا لأ.\n\nعشان كده تحديد النتيجة بيكون قبل التنفيذ، والقياس بيكون بعد التسليم، مش الاتنين بعدين.\n\nبتقيس نجاح اللي بتعمله إزاي بعد ما بيتسلم؟\n\n#SoftwareEngineering #ProductDiscovery #ProductDevelopment",
+      "likes": 1,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7532020882773266432.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7531793908356329472",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531793908356329472/",
+      "date": "2026-11-26T19:00:01.716Z",
+      "text": "\"The model returned JSON\" is not validation.\n\nValid JSON can still be wrong.\n\nA missing field. A number sent as text. A date in the wrong format. An action name the system has never heard of.\n\nIf a model output feeds into code, it is worth treating like any other input from outside:\n1. Validate it against a schema.\n2. Reject or repair what does not match.\n3. Only run actions that are on an allowed list.\n\nStructured output modes help a lot with the shape. They do not check your business rules, and your code still has to handle refusals and incomplete responses.\n\nDo you validate model output before your code acts on it?\n\n#AIEngineering #Backend #SoftwareEngineering",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7531793908356329472.webp",
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "id": "7531748826995589120",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531748826995589120/",
+      "date": "2026-11-26T16:00:53.482Z",
+      "text": "رد أسرع؟ بس البيانات قديمة؟\n\nدي المقايضة اللي في قلب الـcaching لردود الـAI.\n\nالـsemantic cache ممكن يتخطى الموديل خالص لو سؤال مشابه اتجاوب قبل كده. حلو جداً للـlatency والتكلفة. وخطر لما البيانات اللي وراه اتغيّرت.\n\nفالسؤال مش هل نعمل cache ولا لأ. السؤال إيه اللي ممكن يبقى قديم، وبسرعة قد إيه. Docs بتتغير كل أسبوع؟ اعمل cache بحذر. FAQ ثابتة؟ خد راحتك.\n\nالـTTL والـinvalidation ومعرفة بياناتك بتتغير قد إيه، دي الشغلانة الحقيقية.\n\nإنت فين بتحط الخط؟\n\n#AIEngineering #SemanticCaching #الذكاء_الاصطناعي",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7531748826995589120.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7531704106445545472",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531704106445545472/",
+      "date": "2026-11-26T13:03:11.272Z",
+      "text": "Your retry logic can charge a customer twice.\n\nA request times out. Your code retries. The first call had actually succeeded.\n\nNow the same action ran twice.\n\nRetries are safer when the action is idempotent: the same request, sent twice, has the same effect as once.\n\nA common way to get there is to send a unique key with every write and store it. If the key comes back, return the first result instead of running the action again.\n\nTwo details matter:\n- Two requests with the same key can arrive at the same time. Something has to make only one of them run, for example a unique constraint or a lock.\n- The key should match the same operation. If the same key shows up with different parameters, reject it instead of returning the old result.\n\nThis matters even more when an AI agent triggers actions, because agents retry and loop.\n\nWhat is the first action in your system you would make idempotent?\n\n#Backend #SoftwareEngineering #AIEngineering",
+      "likes": 0,
+      "comments": 1,
+      "image": {
+        "src": "/images/linkedin/7531704106445545472.webp",
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "id": "7531689305543544832",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531689305543544832/",
+      "date": "2026-11-26T12:04:22.462Z",
+      "text": "الضغط بيكشف الأولويات.\n\nتقليل الـscope قرار judgment: العميل ياخد أقل، بس اللي يوصله يكون مدروس.\n\nالاختصار في الـtests مش معناه إنك تسلّم من غير أي تأكيد. ممكن ترتّب المخاطر: أهم المسارات تتغطى، والباقي مراجعة يدوية، بس تكون عارف إنك واخد risk محسوب مش ضمان.\n\nالفرق إن الأول بيتقال للعميل، والتاني بيتخبى. وده اللي بيعمل المشاكل.\n\nإنت بتختار أنهي، وليه؟\n\n#SoftwareTesting #TechDebt #SoftwareEngineering",
+      "likes": 1,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7531689305543544832.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7531658556467478528",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531658556467478528/",
+      "date": "2026-11-26T10:02:11.311Z",
+      "text": "هل كل task محتاجة أقوى موديل؟\n\nغالباً لأ.\n\nتصنيف نية، استخراج حقل، صياغة رد: دي مستويات صعوبة مختلفة. إنك تبعت كل request لأغلى موديل يعني إنك بتدفع أعلى سعر وأعلى latency في شغل موديل أصغر بيعمله كويس.\n\nالـrouting قرار تصميم: المهام البسيطة لموديل سريع ورخيص، والتفكير الصعب يطلع لفوق. بتحافظ على الجودة فين ما تهم، وعلى السرعة فين ما المستخدم بيحس بيها.\n\nالمشكلة؟ مش هتعرف أنهي task بسيطة فعلاً غير لما تقيس. وده بيرجعنا للـevals.\n\nإزاي بتختار الموديل لكل مهمة؟\n\n#AIEngineering #LLM #الذكاء_الاصطناعي",
+      "likes": 1,
+      "comments": 1,
+      "image": {
+        "src": "/images/linkedin/7531658556467478528.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7531597806914928640",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531597806914928640/",
+      "date": "2026-11-26T06:00:47.489Z",
+      "text": "الـdemo شغال. طب اختبرت إيه بالظبط؟\n\nالـdemo بيوريك الحالة المثالية. الـproduction بيوريك كل حاجة تانية.\n\nالفرق هو الـeval: مجموعة ثابتة من حالات حقيقية بترجع تشغّلها كل ما تغيّر الـprompt أو الموديل أو الـretrieval. مش عشان تثبت إن النظام كويس، لكن عشان تعرف فين بيكسر بالظبط.\n\nمن غيره، أي تعديل في الـprompt تخمين. بتصلّح حالة وبتلاقي ثلاثة غيرها اتكسروا.\n\nمش لازم يكون كبير. ابدأ بشوية حالات مهمة لعملائك، منهم الحالات الصعبة، وكبّرها من الفشل الحقيقي.\n\nإيه أول حالة هتحطها في الـeval بتاعك؟\n\n#AIEvals #AIEngineering #الذكاء_الاصطناعي",
+      "likes": 1,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7531597806914928640.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7531432037765877761",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531432037765877761/",
+      "date": "2026-11-25T19:02:05.044Z",
+      "text": "A bigger context window won't fix irrelevant context.\n\nStuffing everything into the prompt feels safe. It's all there, so nothing is missing, right?\n\nBut every irrelevant token makes the few paragraphs that matter harder to find and harder to use. More context is not better context.\n\nThe job shifts from \"how much can we fit\" to \"what earns a spot\": retrieval, ranking, compression, and a hard budget for what gets in.\n\nContext is a scarce resource. Spend it like one.\n\nHow do you decide what makes the cut?\n\n#AIEngineering #ContextEngineering #LLM",
+      "likes": 1,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7531432037765877761.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7531388594410651648",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531388594410651648/",
+      "date": "2026-11-25T16:09:27.341Z",
+      "text": "مش كل مشكلة محتاجة agent.\n\nلو انت عارف الخطوات وترتيبها من الأول، ممكن workflow واضح يخلّص المطلوب ويكون أسهل في الاختبار والمتابعة.\n\nإنما لو المهمة محتاجة تختار خطوات وأدوات مختلفة حسب اللي بتكتشفه في الطريق، هنا يبقى فيه سبب تفكر في agent.\n\nوبرضو مش لمجرد إن الطريق متغير يبقى نسيبه مفتوح من غير حدود. محتاج تعرف هيقف امتى، هيكلف كام، وهتقيّم النتيجة ازاي.\n\nرأيي نبدأ بأبسط تصميم ينجح في المهمة، ونزوّد التعقيد لما نشوف احتياج حقيقي ليه. مش عشان اسم الأداة جديد.\n\nايه العلامة اللي بتخليك تختار agent بدل workflow ثابت؟\n\n#AIAgents #AIEngineering #الذكاء_الاصطناعي",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7531388594410651648.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7531342334890856449",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531342334890856449/",
+      "date": "2026-11-25T13:05:38.212Z",
+      "text": "Fast answers. Stale data?\n\nThat's the tradeoff at the heart of caching AI responses.\n\nA semantic cache can skip the model entirely when a similar question was already answered. Great for latency and cost. Risky when the underlying data moved on.\n\nSo the question isn't whether to cache. It's what may go stale, and how quickly. Docs that change weekly? Cache carefully. A stable FAQ? Cache away.\n\nTTLs, invalidation events, and knowing your data's freshness requirements, that's the real work.\n\nWhere would you draw the line?\n\n#AIEngineering #SemanticCaching #LLM",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7531342334890856449.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7531325906510942208",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531325906510942208/",
+      "date": "2026-11-25T12:00:21.381Z",
+      "text": "الـmicroservices بتدي فصل واستقلالية بين الأجزاء، بس ثمنها حقيقي: deployments أكتر، monitoring أصعب، ومشاكل الـdistributed systems بتظهر بدري. التكلفة دي تستاهل لما يكون عندك سبب فعلي، مش عشان الاسم كبير.\n\nوالـmonolith مش دايماً البداية السريعة زي ما بيتقال. لو اتصمم كويس ممكن يعيش طويل، ولو اتصمم وحش هيتعبك برضه.\n\nفالسؤال مش أنهي أحسن في المطلق. السؤال: إيه المشكلة اللي عندك النهارده ومحتاجة تقسيم فعلاً؟\n\nإنتو بدأتوا بأنهي؟\n\n#SoftwareArchitecture #Microservices #BackendDevelopment",
+      "likes": 3,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7531325906510942208.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7531295707056496640",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531295707056496640/",
+      "date": "2026-11-25T10:00:21.270Z",
+      "text": "الملف اللي الـAI بيقراه مش من حقه يغيّر المهمة اللي طلبتها منه.\n\nبس المحتوى الخارجي ممكن يبقى جواه كلام بيحاول يوجّه الموديل، بدل ما يكون مجرد بيانات يستفيد منها. وده أحد أشكال الـprompt injection.\n\nالمحتوى ده ممكن ييجي من صفحة ويب أو مستند أو رسالة، مش شرط من الشخص اللي بيستخدم السيستم مباشرة.\n\nوعشان كده تحسين الـprompt مهم، بس مش كفاية لوحده.\n\nمحتاج صلاحيات محدودة، وتحقق من الإجراءات قبل التنفيذ، ومراجعة بشرية لما أثر الإجراء يستدعي ده. وفصل التعليمات عن المحتوى الخارجي جزء من التصميم، مش ضمان إن الخطر اختفى.\n\nالفكرة مش إننا نمنع قراءة البيانات، الفكرة مانديهاش سلطة مش بتاعتها.\n\nبتختبر النوع ده من المخاطر في الـAI features عندك؟\n\n#AIAgents #LLMSecurity #الذكاء_الاصطناعي",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7531295707056496640.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7531286144525742080",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531286144525742080/",
+      "date": "2026-11-25T09:22:21.385Z",
+      "text": "أنثروبيك نزلت Claude Ship، وأنا قرأت الخبر وقلت: أخيرا حاجة تقرب من الـPR اللي وقع الساعة ٢ الفجر 😅\n\nالفكرة إنها تمسك الـPull Request بعد ما يتفتح:\n- تراجع الكود وتطلّع الملاحظات\n- تصلّح الـCI الفاشل والـmerge conflicts وكومنتات الريفيو\n- وبعد كل push تكتب غيّرت إيه وإزاي ترجعه\n\nوجزء التصليح مبيعملش approve ولا merge. وفي الـApprovals، الـapproval policy بتتكتب في ملف جوه الريبو، فالقواعد بيحددها الفريق.\n\nالأداة ممكن تشيل جزء من الحمل، بس المسؤولية مبتتفوّضش للموديل. لو حاجة وقعت في الإنتاج، محدش هيسأل Claude، هيسألوا اللي كتب الـpolicy واللي ضغط merge 😂\n\nمهم نعرف إن الريفيو والإصلاح على Team وEnterprise لريبوهات GitHub، وجزء التصليح والـapprovals لسه beta.\n\nالخبر الرسمي: https://lnkd.in/gWVC5DR9\n\nلو الأداة هتمسك جزء من دورة الـPR، تفضّل إنها تبدأ بالريفيو ولا بالـmerge conflicts؟\n\n#SoftwareEngineering #AI #ClaudeCode #البرمجة",
+      "likes": 1,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7531286144525742080.webp",
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "id": "7531235705675755520",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531235705675755520/",
+      "date": "2026-11-25T06:01:55.826Z",
+      "text": "لما الـAI يقدر يرجّع فلوس أو يعدّل بيانات، تقييم جودة رده مش كفاية.\n\nلازم نسأل سؤال تاني: مسموح له ينفّذ ايه أصلًا؟\n\nالموديل ممكن يقترح إجراء، لكن الصلاحية نفسها لازم تتراجع برّه الموديل. هل المستخدم يملكها؟ هل المبلغ جوه الحد؟ هل الإجراء محتاج موافقة بشرية؟\n\nومش كل إجراء ينفع نرجع فيه بعدين، فالأفضل نحدد الحدود دي قبل التنفيذ، مش لما تحصل مشكلة.\n\nبالنسبالي دي نقطة مهمة في تصميم أي feature بتستخدم AI: نفرّق بين إنه يقترح وإن السيستم يسمح وينفّذ.\n\nانت بتحط فين الحد اللي بعده لازم موافقة من بني آدم؟\n\n#AIAgents #AIEngineering #الذكاء_الاصطناعي",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7531235705675755520.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7531069420828409856",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531069420828409856/",
+      "date": "2026-11-24T19:01:10.429Z",
+      "text": "Does this task need your biggest model?\n\nProbably not all of them.\n\nClassifying an intent, extracting a field, drafting a reply: these are different difficulties. Sending every request to the strongest model means paying the top price and the top latency for work a smaller model handles well.\n\nRouting is a design decision: simple tasks go to a fast, cheap model, hard reasoning goes up. You keep quality where it matters and speed where users feel it.\n\nThe catch: you only know which tasks are actually simple if you measure. Which brings us back to evals.\n\nHow do you decide which model handles what?\n\n#AIEngineering #LLM #ModelRouting",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7531069420828409856.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7531025631271297024",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531025631271297024/",
+      "date": "2026-11-24T16:07:10.185Z",
+      "text": "الـFDE بيعمل ايه غير كتابة الكود؟\n\nالـForward Deployed Engineer بيشتغل قريب من العميل: يفهم المشكلة من الناس اللي عايشاها، ويشارك في بناء حل يشتغل عندهم فعلًا.\n\nفي وصف الدور عند Palantir مثلًا، الشغل بيجمع فهم بيانات العميل وطريقة شغله مع التنفيذ التقني، من أول فهم المشكلة لحد تشغيل الحل.\n\nوده مش معناه إن الـBackend Engineer بعيد عن البيزنس. فيه تداخل كبير، بس هنا التعامل المباشر مع العميل جزء أساسي من الدور. والتفاصيل بتختلف من شركة للتانية.\n\nالفكرة إنك محتاج تعرف تبني، وفي نفس الوقت تعرف تسمع وتفهم المشكلة قبل ما تختارلها حل.\n\nلو اشتغلت مع عميل بشكل مباشر، ايه كان أصعب: التنفيذ ولا الوصول للمشكلة الحقيقية؟\n\n#ForwardDeployedEngineer #SoftwareEngineering #AIEngineering",
+      "likes": 1,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7531025631271297024.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7531006693422448640",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531006693422448640/",
+      "date": "2026-11-24T14:51:55.050Z",
+      "text": "Context ولا Behavior؟\n\nقبل ما تختار RAG أو fine-tuning، اسأل نفسك الأول: المشكلة فين بالظبط؟\n\nلو المعلومة نفسها ناقصة، مش موجودة في التدريب، أو قديمة، أو خاصة بشركتك، دي مشكلة context. هنا RAG بيزوّد الموديل بالسياق اللي محتاجه وقت السؤال.\n\nلو المعلومة موجودة بس الرد بيطلع بشكل مش ثابت، أو بيخالف التنسيق والأسلوب اللي محتاجه، دي مشكلة behavior. هنا fine-tuning ممكن يساعد يحسّن التزام الموديل بالتنسيق والأسلوب والتعليمات المطلوبة، وده بيتأكد بالتقييم مش مضمون لوحده.\n\nالاتنين بيحلوا مشاكل مختلفة، ومش بديلين لبعض، ولا واحد فيهم بيضمن النتيجة لوحده. دي طريقة لتشخيص المشكلة الأول، وبعدها بتختار الأداة المناسبة، وتقيس بالـevals إذا كان اللي اتغير حسّن فعلا الحاجة اللي كانت بايظة.\n\nعندك دلوقتي مشكلة context ولا behavior؟\n\n#AIEngineering #RAG #FineTuning #LLM #الذكاء_الاصطناعي",
+      "likes": 0,
+      "comments": 0,
+      "image": null
+    },
+    {
+      "id": "7530979687490236416",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530979687490236416/",
+      "date": "2026-11-24T13:04:36.334Z",
+      "text": "Your AI demo passed. What did you actually test?\n\nA demo shows the happy path. Production shows you everything else.\n\nThe difference is an eval: a fixed set of real cases you run every time you change the prompt, the model, or the retrieval. Not to prove the system is good, but to see exactly where it breaks.\n\nWithout one, every prompt tweak is a guess. You fix one case and silently break three others.\n\nIt doesn't need to be big. Start with a handful of cases that matter to your users, including the ugly ones, and grow it from real failures.\n\nWhat does your eval set look like today?\n\n#AIEvals #AIEngineering #LLM",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7530979687490236416.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7530963884434685952",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530963884434685952/",
+      "date": "2026-11-24T12:01:48.592Z",
+      "text": "في ناس بتبني كل حاجة عشان التحكم، وفي ناس بتشتري كل حاجة عشان السرعة.\n\nالقرار في رأيي بيقف على ٤ حاجات: متطلباتك فعلاً محتاجة إيه، قد إيه محتاج تحكم، وهل في compliance معين لازم يتحقق، والتكلفة على المدى الطويل مش بس سعر الاشتراك النهارده.\n\nومفيش إجابة ثابتة. نفس الجزء ممكن يكون ابنيه في شركة واشتريه في شركة تانية.\n\nإنت بتحسبها إزاي؟\n\n#SoftwareEngineering #BuildVsBuy #BackendDevelopment",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7530963884434685952.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7530933580554899456",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530933580554899456/",
+      "date": "2026-11-24T10:01:23.584Z",
+      "text": "RAG ولا fine-tuning؟\n\nقبل ما تختار، حدد ايه اللي مش مظبوط: الموديل ناقصه معلومة، ولا طريقة رده مش مناسبة للمهمة؟\n\nلو عايزه يجاوب من مستنداتك الحالية، غالبا تبدأ بـRAG. بتجيب الأجزاء المناسبة وقت السؤال وتحطها في الـcontext، من غير ما تغيّر أوزان الموديل. وتقدر تعرض المصادر اللي رجعت منها المعلومة.\n\nولو عندك مهمة متكررة وعايز تحسّن أداءه فيها أو تثبّت شكل الرد، ممكن fine-tuning يساعدك. هنا بتدرّبه على أمثلة للنتيجة اللي عايزها، وبتقيّم هل اتحسّن فعلًا ولا لا.\n\nومش لازم تختار واحدة وتلغي التانية. ممكن RAG يجيب المعلومة وfine-tuning يساعد في طريقة التعامل معاها.\n\nبس لا وجود مصدر لوحده يضمن إن الإجابة صح، ولا تدريب الموديل يضمن إنه حفظ كل معلومة. والخصوصية محتاجة ضوابط في الحالتين.\n\nانت في مشروعك محتاج تحل مشكلة معلومة ولا طريقة رد؟\n\n#RAG #AIEngineering #الذكاء_الاصطناعي",
+      "likes": 0,
+      "comments": 0,
+      "image": {
+        "src": "/images/linkedin/7530933580554899456.webp",
+        "width": 720,
+        "height": 900
+      }
+    },
+    {
+      "id": "7530873326454595584",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530873326454595584/",
+      "date": "2026-11-24T06:01:57.887Z",
+      "text": "إن الموديل يرد عليك، دي لسه مش AI feature جاهزة للمستخدم.\n\nالرد هياخد كام ثانية؟ مين مسموح له يشوف البيانات دي؟ ولو الخدمة وقعت، المستخدم هيشوف ايه؟ ولو الطلب اتكرر، هننفذه تاني؟\n\nدي أسئلة backend، واختيار موديل أقوى مش هيحلّها لوحده.\n\nالـqueues والـretries والصلاحيات والـmonitoring لسه ليهم مكانهم. بس لازم يتصمموا على حسب المهمة، خصوصا لو الموديل يقدر ينفّذ إجراء مش مجرد يكتب رد.\n\nوبرضو السيستم اللي حواليه مش ضمان إن كل إجابة صح. محتاج تقييم للمخرجات، وحدود واضحة للي مسموح له يعمله.\n\nعشان كده لما بنتكلم عن AI product، مهم نبص على الرحلة كلها، مش الـprompt بس.\n\nايه أكتر جزء شايفه بيتنسي بين الـdemo والاستخدام الحقيقي؟\n\n#AIEngineering #BackendDevelopment #الذكاء_الاصطناعي",
+      "likes": 2,
+      "comments": 2,
+      "image": null
+    }
+  ]
+}
