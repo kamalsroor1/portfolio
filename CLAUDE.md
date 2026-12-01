@@ -35,5 +35,5 @@ The user can start the whole flow with `/task <description>`.
 
 ## Things that bit us before
 - `app/api/*` route handlers do **not** run on Hostinger static hosting — client code must work without them.
-- `next dev` uses `--webpack`; keep builds on webpack too (CI runs `next build --webpack`) because `next-pwa` depends on it.
+- `next dev` uses `--webpack`; keep builds on webpack too (CI runs `next build --webpack`). The service worker was removed; `public/sw.js` is only a kill switch for old installs.
 - Framer Motion and every browser API need `"use client"`; guard `window`/`navigator` access for the static prerender.
