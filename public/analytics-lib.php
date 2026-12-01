@@ -95,6 +95,40 @@ function ks_now(): DateTime
     return new DateTime('now', new DateTimeZone(KS_TZ));
 }
 
+/**
+ * IP → ISO country code from the DB-IP Lite tables built at deploy time (scripts/build-geoip.mjs):
+ * sorted [range start][2-letter code] records, binary-searched on disk. The IP is never stored or sent anywhere.
+ * IP Geolocation by DB-IP (https://db-ip.com), CC BY 4.0.
+ */
+function ks_country(string $ip): ?string
+{
+    $packed = @inet_pton($ip);
+    if ($packed === false) return null;
+    if (strlen($packed) === 16 && str_starts_with($packed, str_repeat("\0", 10) . "\xff\xff")) $packed = substr($packed, 12); // ::ffff:a.b.c.d
+    $width = strlen($packed);
+    $file = __DIR__ . '/_private/' . ($width === 4 ? 'geo4.bin' : 'geo6.bin');
+    $rec = $width + 2;
+    $fh = @fopen($file, 'rb');
+    if (!$fh) return null;
+    $n = intdiv((int) filesize($file), $rec);
+    $lo = 0;
+    $hi = $n - 1;
+    $found = null;
+    while ($lo <= $hi) {
+        $mid = ($lo + $hi) >> 1;
+        fseek($fh, $mid * $rec);
+        $row = fread($fh, $rec);
+        if (strcmp(substr($row, 0, $width), $packed) <= 0) {
+            $found = substr($row, $width, 2);
+            $lo = $mid + 1;
+        } else {
+            $hi = $mid - 1;
+        }
+    }
+    fclose($fh);
+    return $found && preg_match('/^[A-Z]{2}$/', $found) && $found !== 'ZZ' ? $found : null;
+}
+
 function ks_is_bot(string $ua): bool
 {
     return $ua === '' || (bool) preg_match('/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|whatsapp|telegram|curl|wget|python|httpclient|java\/|go-http|monitor|uptime|scan/i', $ua);
@@ -145,7 +179,7 @@ function ks_record(array $in): bool
     $day = $now->format('Y-m-d');
     $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
     $vh = substr(hash('sha256', ks_salt() . '|' . $day . '|' . $ip . '|' . $ua), 0, 16);
-    $country = ks_clean($_SERVER['HTTP_CF_IPCOUNTRY'] ?? $_SERVER['GEOIP_COUNTRY_CODE'] ?? null, 2, '/[^A-Za-z]/');
+    $country = ks_clean($_SERVER['HTTP_CF_IPCOUNTRY'] ?? $_SERVER['GEOIP_COUNTRY_CODE'] ?? null, 2, '/[^A-Za-z]/') ?? ks_country($ip);
 
     $stmt = $db->prepare('INSERT INTO events (ts, day, hour, type, path, ref, label, target, device, browser, os, lang, country, vh)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');

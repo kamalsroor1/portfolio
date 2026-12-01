@@ -196,15 +196,25 @@ if ($authed && $db) {
         'browsers' => q($db, "SELECT browser AS k, COUNT(DISTINCT vh) AS u FROM events WHERE type='pageview' AND day BETWEEN ? AND ? GROUP BY browser ORDER BY u DESC", $p),
         'os' => q($db, "SELECT os AS k, COUNT(DISTINCT vh) AS u FROM events WHERE type='pageview' AND day BETWEEN ? AND ? GROUP BY os ORDER BY u DESC", $p),
         'langs' => q($db, "SELECT COALESCE(substr(lang, 1, 2), '?') AS k, COUNT(DISTINCT vh) AS u FROM events WHERE type='pageview' AND day BETWEEN ? AND ? GROUP BY k ORDER BY u DESC LIMIT 8", $p),
-        'countries' => q($db, "SELECT country AS k, COUNT(DISTINCT vh) AS u FROM events WHERE type='pageview' AND country IS NOT NULL AND day BETWEEN ? AND ? GROUP BY country ORDER BY u DESC LIMIT 10", $p),
+        'countries' => array_map(fn($r) => ['k' => country_name($r['k']), 'u' => $r['u']], q($db, "SELECT country AS k, COUNT(DISTINCT vh) AS u FROM events WHERE type='pageview' AND day BETWEEN ? AND ? GROUP BY country ORDER BY u DESC LIMIT 15", $p)),
+        'cvCountries' => array_map(fn($r) => ['k' => country_name($r['k']), 'u' => $r['u']], q($db, "SELECT country AS k, COUNT(DISTINCT vh) AS u FROM events WHERE type='cv' AND day BETWEEN ? AND ? GROUP BY country ORDER BY u DESC LIMIT 10", $p)),
         'hours' => q($db, "SELECT hour AS k, COUNT(*) AS c FROM events WHERE type='pageview' AND day BETWEEN ? AND ? GROUP BY hour", $p),
-        'recent' => q($db, "SELECT ts, type, path, ref, label, target, device, browser, os FROM events ORDER BY id DESC LIMIT 60"),
+        'recent' => q($db, "SELECT ts, type, path, ref, label, target, device, browser, os, country FROM events ORDER BY id DESC LIMIT 60"),
         'total' => one($db, 'SELECT COUNT(*) FROM events'),
     ];
 }
 
 $labels = ['linkedin' => 'بروفايل LinkedIn', 'linkedin-post' => 'بوست LinkedIn', 'whatsapp' => 'واتساب', 'email' => 'إيميل', 'phone' => 'تليفون', 'github' => 'GitHub', 'external' => 'لينك خارجي'];
 $types = ['pageview' => 'زيارة صفحة', 'cv' => 'فتح الـ CV', 'click' => 'ضغطة', 'chat' => 'فتح الشات'];
+
+/** "🇪🇬 مصر" from "EG" (Arabic name when PHP intl is available). */
+function country_name(?string $cc): string
+{
+    if (!$cc || !preg_match('/^[A-Z]{2}$/', $cc)) return 'غير معروف';
+    $flag = function_exists('mb_chr') ? mb_chr(0x1F1E6 + ord($cc[0]) - 65) . mb_chr(0x1F1E6 + ord($cc[1]) - 65) : '';
+    $name = class_exists('Locale') ? Locale::getDisplayRegion('-' . $cc, 'ar') : '';
+    return $flag . ' ' . ($name && $name !== $cc ? $name : $cc);
+}
 
 function delta(int|float $cur, int|float $prev): string
 {
@@ -385,6 +395,8 @@ function chart(array $series): string
   </section>
 
   <div class="grid2">
+    <section class="card"><h2>الدول <small>زوار</small></h2><?= bars($m['countries'], 'k', 'u') ?></section>
+    <section class="card"><h2>الـ CV اتفتح من أنهي دولة</h2><?= bars($m['cvCountries'], 'k', 'u') ?></section>
     <section class="card"><h2>أكتر الصفحات <small>مشاهدات</small></h2><?= bars($m['pages'], 'path', 'c') ?></section>
     <section class="card"><h2>جايين منين <small>زوار</small></h2><?= bars($m['refs'], 'ref', 'u') ?></section>
     <section class="card"><h2>ضغطوا على إيه</h2><?= bars($m['clicks'], 'label', 'c', $labels) ?></section>
@@ -394,7 +406,6 @@ function chart(array $series): string
     <section class="card"><h2>المتصفحات</h2><?= bars($m['browsers'], 'k', 'u') ?></section>
     <section class="card"><h2>أنظمة التشغيل</h2><?= bars($m['os'], 'k', 'u') ?></section>
     <section class="card"><h2>لغة المتصفح</h2><?= bars($m['langs'], 'k', 'u') ?></section>
-    <?php if ($m['countries']): ?><section class="card"><h2>الدول</h2><?= bars($m['countries'], 'k', 'u') ?></section><?php endif; ?>
     <section class="card">
       <h2>أوقات الزيارة <small>بتوقيت القاهرة</small></h2>
       <?php $hc = array_column($m['hours'], 'c', 'k'); $hmax = max(1, ...array_values($hc ?: [0])); ?>
@@ -407,13 +418,14 @@ function chart(array $series): string
     <h2>آخر النشاط <small>آخر ٦٠ حدث</small></h2>
     <?php if (!$m['recent']): ?><p class="empty">لسه مفيش بيانات. أول ما حد يفتح الموقع هيظهر هنا.</p><?php else: ?>
     <div class="scroll"><table>
-      <thead><tr><th>الوقت</th><th>الحدث</th><th>الصفحة</th><th>تفاصيل</th><th>الجهاز</th></tr></thead>
+      <thead><tr><th>الوقت</th><th>الحدث</th><th>الدولة</th><th>الصفحة</th><th>تفاصيل</th><th>الجهاز</th></tr></thead>
       <tbody>
       <?php foreach ($m['recent'] as $r):
           $t = (new DateTime('@' . $r['ts']))->setTimezone(new DateTimeZone(KS_TZ)); ?>
         <tr>
           <td class="t"><?= h($t->format('m-d H:i')) ?></td>
           <td><span class="tag <?= h($r['type']) ?>"><?= h($types[$r['type']] ?? $r['type']) ?></span></td>
+          <td class="t"><?= h(country_name($r['country'])) ?></td>
           <td dir="ltr" style="text-align:end"><?= h($r['path']) ?></td>
           <td dir="auto"><?= h($r['type'] === 'click' ? ($labels[$r['label']] ?? $r['label']) : ($r['ref'] ? 'من ' . $r['ref'] : '')) ?></td>
           <td class="t"><?= h(($r['device'] === 'mobile' ? 'موبايل' : 'كمبيوتر') . ' · ' . $r['browser'] . ' · ' . $r['os']) ?></td>
@@ -426,7 +438,7 @@ function chart(array $series): string
 
   <p class="note">
     الزائر بيتحسب مرة واحدة في اليوم، من غير cookies ومن غير ما نخزّن الـ IP (بصمة مشفّرة بتتغير كل يوم).
-    الـ bots ومعاينات الروابط مش بتتحسب. إجمالي الأحداث المخزنة: <?= n($m['total']) ?> · البيانات بتتمسح بعد <?= KS_RETENTION_DAYS ?> يوم.
+    الـ bots ومعاينات الروابط مش بتتحسب. الدولة بتتحسب على السيرفر من غير ما الـ IP يتخزن أو يتبعت لأي حد (<a href="https://db-ip.com" rel="noopener">IP Geolocation by DB-IP</a>). إجمالي الأحداث المخزنة: <?= n($m['total']) ?> · البيانات بتتمسح بعد <?= KS_RETENTION_DAYS ?> يوم.
   </p>
 <?php endif; ?>
 </div>

@@ -59,6 +59,12 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: 1
 
+      - name: Build IP-to-country lookup
+        if: steps.gate.outputs.skip != 'true'
+        # DB-IP Country Lite (CC BY 4.0) → out/_private/geo4.bin + geo6.bin for the stats dashboard; never blocks a deploy.
+        continue-on-error: true
+        run: node scripts/build-geoip.mjs out/_private
+
       - name: Write server config from secrets
         if: steps.gate.outputs.skip != 'true'
         # Dashboard password + Telegram bot for notify.php / stats.php. Lands in out/_private/, which its .htaccess blocks.
