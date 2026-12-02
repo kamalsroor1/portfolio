@@ -6,6 +6,7 @@ import { site } from "@/data/site";
 import { JsonLd, OG_IMAGE, abs, pageMeta } from "@/lib/seo";
 import { renderMarkdown } from "@/lib/markdown";
 import { cleanTitle } from "@/lib/text";
+import "../../styles/article.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,7 +28,9 @@ export default async function BlogPostPage({ params }: Props) {
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) notFound();
   const url = abs(`/blog/${post.slug}/`);
-  const others = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const newest = (a: (typeof blogPosts)[number], b: (typeof blogPosts)[number]) => Date.parse(b.publishDate) - Date.parse(a.publishDate);
+  const rest = blogPosts.filter((p) => p.slug !== post.slug).sort(newest);
+  const others = [...rest.filter((p) => p.category === post.category), ...rest.filter((p) => p.category !== post.category)].slice(0, 3);
 
   return (
     <main id="main">
@@ -70,6 +73,11 @@ export default async function BlogPostPage({ params }: Props) {
           </p>
         </div>
         <div className="prose" style={{ paddingBottom: 56 }}>{renderMarkdown(post.content)}</div>
+        {post.linkedinUrl && (
+          <p className="source-link">
+            <a href={post.linkedinUrl} target="_blank" rel="noopener noreferrer">Originally shared on LinkedIn ↗</a>
+          </p>
+        )}
       </article>
       <section className="wrap" aria-labelledby="more-h" style={{ borderTop: "1px solid var(--color-line)", padding: "56px 20px 96px" }}>
         <h2 id="more-h" className="label">More writing</h2>

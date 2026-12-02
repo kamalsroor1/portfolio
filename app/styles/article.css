@@ -1,0 +1,53 @@
+/* Article extras: tables rendered by lib/markdown.tsx and the LinkedIn source link. */
+.table-wrap {
+  overflow-x: auto;
+  margin: 22px 0;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-bg-surface);
+  -webkit-overflow-scrolling: touch;
+}
+.table-wrap table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.table-wrap th,
+.table-wrap td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink-2);
+}
+.table-wrap th {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+.table-wrap td code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+.source-link {
+  margin: 0 0 56px;
+  font-size: 14px;
+}
+.source-link a {
+  color: var(--color-ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.source-link a:hover,
+.source-link a:focus-visible {
+  color: var(--color-ink);
+}

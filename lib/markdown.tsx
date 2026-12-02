@@ -21,8 +21,30 @@ function inline(text: string, key: string): React.ReactNode[] {
  * Minimal markdown for the blog data: ## / ### headings (rendered one level below the page h1),
  * fenced code, - / * lists, 1. lists, paragraphs.
  */
+/** Split on blank lines, but keep fenced code blocks (which may contain blank lines) in one piece. */
+function splitBlocks(src: string): string[] {
+  const blocks: string[] = [];
+  let cur: string[] = [];
+  let inFence = false;
+  const flush = () => {
+    if (cur.length) blocks.push(cur.join("\n"));
+    cur = [];
+  };
+  for (const line of src.trim().split("\n")) {
+    if (/^\s*```/.test(line)) inFence = !inFence;
+    if (!inFence && line.trim() === "" && !/^\s*```/.test(line)) flush();
+    else cur.push(line);
+  }
+  flush();
+  return blocks;
+}
+
+const isTableRow = (l: string) => /^\s*\|.*\|\s*$/.test(l);
+const isSeparator = (l: string) => /^\s*\|(\s*:?-{3,}:?\s*\|)+\s*$/.test(l);
+const cells = (l: string) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+
 export function renderMarkdown(src: string): React.ReactNode[] {
-  const blocks = src.trim().split(/\n\s*\n/);
+  const blocks = splitBlocks(src);
   // shift headings so the shallowest one in the post becomes an h2 (the page title is the h1)
   const levels = blocks.map((b) => /^(#{1,6})\s/.exec(b.trim())?.[1].length ?? 9);
   const shift = Math.min(...levels) - 2;
@@ -42,6 +64,23 @@ export function renderMarkdown(src: string): React.ReactNode[] {
     const hm = /^(#{1,6})\s+([\s\S]*)$/.exec(b);
     if (hm) return H(hm[1].length, k, hm[2]);
     const lines = b.split("\n");
+    if (lines.length >= 2 && lines.every(isTableRow) && isSeparator(lines[1])) {
+      const head = cells(lines[0]);
+      return (
+        <div key={k} className="table-wrap">
+          <table>
+            <thead>
+              <tr>{head.map((c, j) => <th key={j} scope="col">{inline(c, `${k}h${j}`)}</th>)}</tr>
+            </thead>
+            <tbody>
+              {lines.slice(2).map((l, r) => (
+                <tr key={r}>{cells(l).map((c, j) => <td key={j}>{inline(c, `${k}r${r}c${j}`)}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
     if (lines.every((l) => /^\s*[*-]\s+/.test(l))) {
       return <ul key={k}>{lines.map((l, j) => <li key={j}>{inline(l.replace(/^\s*[*-]\s+/, ""), `${k}${j}`)}</li>)}</ul>;
     }
