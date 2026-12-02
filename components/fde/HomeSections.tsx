@@ -225,6 +225,7 @@ export function Story() {
         </div>
         <div>
           {story.paragraphs.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+          <p><Link href="/forward-deployed-engineer/">What a Forward Deployed Engineer does →</Link> · <Link href="/about/">Full profile →</Link></p>
           <dl className="rv facts">
             {facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
           </dl>

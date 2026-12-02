@@ -7,6 +7,8 @@ export function SiteFooter() {
       <div className="wrap">
         <span>© 2026 {site.name} · {site.tagline}</span>
         <nav aria-label="Footer">
+          <Link href="/about/">About</Link>
+          <Link href="/forward-deployed-engineer/">What is an FDE?</Link>
           <Link href="/projects/">Projects</Link>
           <Link href="/blog/">Writing</Link>
           <Link href="/contact/">Contact</Link>

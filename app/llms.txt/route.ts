@@ -1,4 +1,4 @@
-import { site, faq, facts, education } from "@/data/site";
+import { site, faq, facts, education, aboutIntro } from "@/data/site";
 import { caseStudies, experience } from "@/data/work";
 import { projects } from "@/data/projects";
 import { blogPosts } from "@/data/blog";
@@ -17,7 +17,10 @@ export function GET() {
     "",
     `> ${site.description}`,
     "",
-    `${site.fullName} is a ${site.jobTitle} based in ${site.location.city}, ${site.location.country} (${site.location.timezone}). ${site.status}.`,
+    aboutIntro,
+    "",
+    `- [About ${site.name}](${abs("/about/")}): full profile, experience timeline, skills and contact`,
+    `- [What is a Forward Deployed Engineer?](${abs("/forward-deployed-engineer/")}): the role explained, with examples from his work`,
     "",
     "## Key facts",
     ...facts.map((f) => `- ${f.label}: ${f.value}`),

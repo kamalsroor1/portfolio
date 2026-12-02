@@ -26,6 +26,7 @@ export default function ProjectsPage() {
         <div className="label" style={{ marginTop: 18 }}>Projects</div>
         <h1>Shipped for clients and for myself.</h1>
         <p className="lead">{projects.length} case studies. Each page covers the problem, what I built and what changed.</p>
+        <canvas className="scene3d graph3d page3d" data-scene="graph" role="img" aria-label="Diagram: one core system connected to banks, payment gateways, shipping APIs and messaging" />
       </div>
       <FilterList
         mode="groups"

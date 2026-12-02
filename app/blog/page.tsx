@@ -20,6 +20,7 @@ export default function BlogPage() {
         <div className="label" style={{ marginTop: 18 }}>Writing</div>
         <h1>Notes from building real systems.</h1>
         <p className="lead">{blogPosts.length} articles on system design, backends and AI in the developer workflow.</p>
+        <canvas className="scene3d tests3d page3d" data-scene="tests" role="img" aria-label="1,600 API endpoints turning green as tests pass" />
       </div>
       <FilterList
         mode="search"

@@ -1,0 +1,99 @@
+/* /forward-deployed-engineer/ explainer. Builds on .wrap, .page-top, .prose, .pcard, .faq and .btn from globals.css. */
+.fde-page { padding-bottom: 96px; }
+.fde-page section { scroll-margin-top: 96px; }
+
+/* The quotable answer: kept visually distinct so it reads as the definition. */
+.fde-answer { max-width: 760px; border-inline-start: 2px solid var(--color-gold); padding-inline-start: 18px; }
+.fde-answer p { margin: 0 0 10px; }
+.fde-answer p:not(.lead) { color: var(--color-ink-2); font-size: 17px; }
+.fde-answer p:last-child { margin-bottom: 0; }
+
+.fde-body { margin-top: 8px; }
+.fde-note { font-size: 15.5px; color: var(--color-mute); }
+.fde-body h2, .fde-compare h2, .fde-how h2 { margin-top: 48px; }
+
+/* Comparison table: scrolls inside its own box so the page never scrolls sideways. */
+.fde-table {
+  overflow-x: auto;
+  margin: 8px 0 18px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-bg-surface);
+  -webkit-overflow-scrolling: touch;
+}
+.fde-table:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+.fde-table table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+.fde-table caption {
+  caption-side: top;
+  text-align: start;
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--color-mute);
+  border-bottom: 1px solid var(--color-line);
+}
+.fde-table th, .fde-table td {
+  padding: 12px 16px;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink-2);
+}
+.fde-table thead th {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-ink);
+  background: var(--color-bg-elevated);
+}
+.fde-table thead td { background: var(--color-bg-elevated); }
+.fde-table thead th:nth-child(2), .fde-table tbody td:first-of-type { color: var(--color-ink); }
+.fde-table thead th:nth-child(2) { color: var(--color-gold); }
+.fde-table tbody th {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  min-width: 120px;
+}
+.fde-table tbody tr:last-child th, .fde-table tbody tr:last-child td { border-bottom: 0; }
+.fde-takeaway { color: var(--color-ink); font-weight: 600; }
+
+/* Examples from Kamal's own work. */
+.fde-examples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 8px; }
+.fde-examples .pcard h3 { font-size: 19px; }
+.fde-examples .pcard p { flex: 1; margin-bottom: 16px; }
+.fde-more { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-gold); font-size: 14.5px; font-weight: 600; }
+.fde-more:hover, .fde-more:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.fde-links { margin-top: 20px; }
+.fde-links a, .fde-body a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
+.fde-links a:hover, .fde-body a:hover { color: var(--color-gold); }
+
+.fde-faq h2, .fde-cta h2 { font-size: 26px; letter-spacing: -0.02em; font-weight: 700; margin: 56px 0 0; }
+.fde-faq .faq { margin-top: 18px; }
+
+.fde-cta {
+  margin-top: 64px;
+  padding: 32px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 16px;
+  background: var(--color-bg-surface);
+  max-width: 860px;
+}
+.fde-cta h2 { margin-top: 0; }
+.fde-cta p { color: var(--color-ink-2); margin: 12px 0 22px; max-width: 640px; }
+.fde-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 900px) {
+  .fde-examples { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .fde-answer { padding-inline-start: 14px; }
+  .fde-body h2, .fde-compare h2, .fde-how h2 { margin-top: 40px; font-size: 23px; }
+  .fde-faq h2, .fde-cta h2 { font-size: 23px; }
+  .fde-cta { padding: 22px; }
+  .fde-cta-row .btn { flex: 1 1 auto; }
+  .fde-faq summary { font-size: 16px; }
+}

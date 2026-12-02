@@ -37,6 +37,10 @@ export const proof = [
   { value: "30 → <10 min", label: "per consultation write-up, with an AI agent I built" },
 ];
 
+/** The quotable "who is he" answer (About page, Person JSON-LD readers, llms.txt). */
+export const aboutIntro =
+  "Kamal Salah Sroor (Kamal Sroor) is a Senior Backend & Forward Deployed Engineer based in Cairo, Egypt. He has 7+ years of experience building Laravel and FastAPI backends for companies in Egypt and Saudi Arabia, and now ships AI agents to production. He is available in 15 days for remote roles or relocation to Saudi Arabia, the UAE or Qatar.";
+
 export const story = {
   heading: "Building websites since I was 10",
   paragraphs: [
@@ -94,7 +98,7 @@ export const nav = [
   { href: "/#work", label: "Work" },
   { href: "/#how", label: "How I work" },
   { href: "/#integrations", label: "Integrations" },
-  { href: "/#story", label: "Story" },
+  { href: "/about/", label: "About" },
   { href: "/#experience", label: "Experience" },
   { href: "/blog/", label: "Writing" },
   { href: "/posts/", label: "Posts" },

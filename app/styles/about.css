@@ -1,0 +1,42 @@
+/* /about/ — entity page. Reuses .wrap, .page-top, .label, .lead, .xp, .tags, .pcard, .btn from globals.css. */
+.about-answer { font-size: 20px; line-height: 1.6; color: var(--color-ink); max-width: 760px; margin: 0; }
+.about-sec { padding: 56px 0 8px; }
+.about-sec > h2 { font-size: 30px; letter-spacing: -0.025em; font-weight: 800; line-height: 1.15; margin: 12px 0 0; }
+.about-glance { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 40px; }
+.about-photo { margin: 0; border: 1px solid var(--color-line); border-radius: 14px; overflow: hidden; background: var(--color-bg-surface); }
+.about-photo img { display: block; width: 100%; height: auto; }
+.about-facts { margin: 0; display: grid; border-top: 1px solid var(--color-line); }
+.about-facts > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-line); }
+.about-facts dt { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
+.about-facts dd { margin: 0; color: var(--color-ink-2); font-size: 15.5px; overflow-wrap: anywhere; }
+.about-facts a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: 3px; }
+.about-facts a:hover { text-decoration-color: var(--color-gold); }
+.about-story { max-width: 720px; margin-top: 24px; display: grid; gap: 16px; color: var(--color-ink-2); font-size: 17px; line-height: 1.7; }
+.about-story p { margin: 0; }
+.about-steps { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.about-steps li { border: 1px solid var(--color-line); border-radius: 10px; padding: 10px 14px; background: var(--color-bg-surface); font-size: 14.5px; color: var(--color-ink-2); }
+.about-steps b { display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--color-gold); }
+.about-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px 16px; margin-top: 32px; }
+.about-tools h3 { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gold); font-weight: 500; margin: 0 0 10px; }
+.about-tools ul { list-style: none; padding: 0; margin: 0; font-size: 15px; color: var(--color-ink-2); line-height: 1.7; }
+.about-sub { font-size: 16px; color: var(--color-mute); margin: 28px 0 0; max-width: 760px; }
+.about-sub strong { color: var(--color-ink-2); font-weight: 600; }
+.about-work { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.about-more { margin-top: 20px; }
+.about-more a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-gold); text-underline-offset: 3px; }
+.about-edu { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 10px; color: var(--color-ink-2); font-size: 16px; }
+.about-edu span { color: var(--color-mute); font-family: var(--font-mono); font-size: 13px; margin-left: 8px; }
+.about-contact { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.about-links { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 4px; font-size: 16px; }
+.about-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink-2); overflow-wrap: anywhere; }
+.about-links a:hover { color: var(--color-ink); }
+@media (max-width: 900px) {
+  .about-glance { grid-template-columns: 1fr; gap: 28px; }
+  .about-photo { max-width: 300px; }
+}
+@media (max-width: 560px) {
+  .about-answer { font-size: 18px; }
+  .about-sec { padding-top: 44px; }
+  .about-sec > h2 { font-size: 26px; }
+  .about-facts > div { grid-template-columns: 1fr; gap: 4px; }
+}
