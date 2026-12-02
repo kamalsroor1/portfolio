@@ -6,6 +6,10 @@
     RewriteEngine On
     RewriteBase /
 
+    # 0. One canonical host: www → bare domain (avoids duplicate pages in search)
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
+
     # 1. Force HTTPS (تحويل جميع الطلبات إلى بروتوكول آمن)
     RewriteCond %{HTTPS} off
     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
