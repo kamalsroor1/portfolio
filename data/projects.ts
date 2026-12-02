@@ -14,6 +14,18 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   year: string;
+  /** Kamal's role on the project. Only set when a source confirms it. */
+  role?: string;
+  /** Employer or freelance context and market, e.g. "Ibtikarat · Saudi client". */
+  context?: string;
+  /** When the work happened. */
+  period?: string;
+  /** Team size or shape. */
+  team?: string;
+  /** What was hard, in plain sentences. */
+  challenges?: string[];
+  /** Key technical decisions and the reason for each. */
+  decisions?: { choice: string; why: string }[];
 }
 
 export const projects: Project[] = [
@@ -35,6 +47,20 @@ export const projects: Project[] = [
     image: '/images/myimage.png',
     featured: true,
     year: '2026',
+    role: 'Designer and developer (self-built)',
+    context: 'Own product · Ibraa multi-tenant retail ERP and POS (ibraa.app)',
+    period: '2026, in progress (week 1 of a 4-week plan built)',
+    challenges: [
+      'Give an AI useful answers from live shop data without giving it more access than a report viewer has.',
+      'Understand Egyptian-Arabic voice questions well enough to trust the transcript.',
+      'Keep tenant and store isolation intact when a model is the one asking.',
+    ],
+    decisions: [
+      { choice: 'Read-only tools that only send GET requests', why: 'The agent logs in as a dedicated low-privilege user, so the ERP still enforces tenant and store isolation and the model cannot change data.' },
+      { choice: 'Response-shaped tools instead of raw API access', why: 'Each tool (sales summary, top items, low stock, customer aging) returns only the fields a question needs.' },
+      { choice: 'Gemini Flash-Lite for speech-to-text', why: 'On 5 real Egyptian-Arabic recordings it scored 5% character error against 36% for Whisper large-v3-turbo on local CPU.' },
+      { choice: 'The user reviews the transcript before sending, and audio is not stored', why: 'A wrong transcript never becomes a wrong query, and no recording is kept.' },
+    ],
   },
   {
     id: '1',
@@ -46,14 +72,24 @@ export const projects: Project[] = [
     fullDescription:
       'A shift scheduling and rotation platform for medical staff, with an RTL-first interface. A constraint-solving engine swaps shifts automatically and calculates the financial settlement for each one.',
     problem:
-      'Medical facilities were scheduling 200+ doctors and nurses by hand. That produced scheduling conflicts, billing mismatches and compliance headaches.',
+      'Shift rotations for medical staff were planned by hand. Manual planning leads to scheduling conflicts and billing mismatches when shifts change hands.',
     solution:
-      'I built the backend in Python with FastAPI and a constraint solver. The mobile apps are Flutter/Dart, with local notifications and automated WhatsApp alerts when a schedule changes.',
+      'I built the backend in Python with FastAPI and a constraint-solving engine that swaps shifts and calculates the financial settlement for each one. The interface is Arabic-first (RTL).',
     results: [
-      'Allocation rules removed scheduling conflicts',
-      'Financial settlements for shift differentials and overtime are calculated instantly',
+      'Allocation rules are checked by the engine instead of by a person',
+      'Settlements for shift differentials and overtime are calculated by the system',
       'The interface is RTL by default, for healthcare teams in the MENA region',
-      'Shift swaps go through a direct approval workflow',
+      'Shift swaps go through an approval workflow',
+    ],
+    role: 'Built the backend',
+    period: '2025',
+    challenges: [
+      'Assign shifts under fixed rules without creating conflicts.',
+      'Work out the money owed when a shift is swapped.',
+    ],
+    decisions: [
+      { choice: 'A constraint-solving engine for allocation and swaps', why: 'Scheduling rules are hard constraints, so the system checks them instead of relying on a planner.' },
+      { choice: 'Arabic-first (RTL) interface', why: 'The users are healthcare teams in the MENA region.' },
     ],
     stack: ['Python', 'FastAPI', 'Flutter', 'Dart', 'MySQL', 'Redis', 'WebSockets', 'AI Prompt Templates'],
     image: '/images/projects/shiftak.jpg',
@@ -71,13 +107,22 @@ export const projects: Project[] = [
     fullDescription:
       'Ettazenn is a Saudi fitness and wellness app for physical and mental health. It tracks health data, syncs with wearables and offers guided exercise routines.',
     problem:
-      'The client needed to track heart rate, steps and sleep from several wearable devices, and to offer meditation sessions that work offline.',
+      'A Saudi wellness app needed health data from wearable devices in one place, next to guided exercise routines.',
     solution:
-      'I built a Laravel API backend, developed locally on Laragon, and integrated the wearables\' third-party APIs. Caching keeps the sync and processing of health metrics fast.',
+      'I built the Laravel API backend and integrated the wearables\' third-party APIs. Caching keeps the sync and processing of health metrics fast.',
     results: [
-      'Device sync pipelines for Garmin, Apple Health and Google Fit',
-      'Thousands of active users, with cached stats cutting database read load by 40%',
-      'Media delivery tuned for high-quality audio and video yoga streams',
+      'The backend ingests data from wearable IoT devices into one health-tracking ecosystem',
+      'Cached health metrics keep reads off the database',
+      'Media delivery is set up for audio and video yoga content',
+    ],
+    role: 'Backend developer (Laravel API)',
+    context: 'Saudi wellness client',
+    challenges: [
+      'Pull data from several wearable devices, each with its own third-party API.',
+      'Keep sync and processing of health metrics fast.',
+    ],
+    decisions: [
+      { choice: 'Caching for processed health metrics', why: 'Wearable sync produces a lot of reads, and cached stats keep them off the database.' },
     ],
     stack: ['Laravel API', 'Nuxt.js', 'Vue.js', 'MySQL', 'Redis', 'Wearable APIs', 'Laragon'],
     image: '/images/projects/ettazenn.jpg',
@@ -95,15 +140,27 @@ export const projects: Project[] = [
     fullDescription:
       'A multi-tenant e-commerce SaaS. Vendors launch their own branded online shops on their own domains, each with its own isolated database.',
     problem:
-      'The platform had to host thousands of independent storefronts without database bottlenecks and without any risk of one tenant seeing another tenant\'s data.',
+      'The platform had to host many independent storefronts, each with its own vendor, and make sure one tenant could never see another tenant\'s data.',
     solution:
-      'I used database-per-tenant multi-tenancy in Laravel. Subdomains are mapped automatically, and a tenant database is created when a vendor signs up.',
+      'I designed the PostgreSQL schema and optimised the queries for a multi-tenant Laravel core. Subdomains are mapped automatically, and a tenant database is created when a vendor signs up.',
     results: [
-      'Database-per-tenant setup running multiple active merchants',
-      'Multi-vendor inventory and consolidated payouts',
-      'Product catalog pages render in under 100ms with Redis caching',
+      'Multi-vendor e-commerce running on a multi-tenant Laravel and PostgreSQL core',
+      'Each store gets its own database and subdomain at sign-up, with no manual setup',
+      'Employer-level figure: the Saudi client platforms at Ibtikarat ran at 10k+ daily users and 99.99% uptime, using Redis caching and optimised Eloquent queries',
     ],
-    stack: ['Laravel', 'Multi-tenancy', 'MySQL', 'Redis', 'Vue.js', 'RESTful API'],
+    stack: ['Laravel', 'Multi-tenancy', 'PostgreSQL', 'Redis', 'Vue.js', 'RESTful API'],
+    role: 'Senior Backend Engineer: schema design and query optimisation',
+    context: 'Ibtikarat · Saudi client',
+    period: 'During Ibtikarat employment, Aug 2023 to Jun 2025',
+    challenges: [
+      'Keep tenant data fully separated across many storefronts.',
+      'Support several vendors in one store, with consolidated payouts.',
+      'Keep catalog queries fast as the number of tenants grows.',
+    ],
+    decisions: [
+      { choice: 'Database-per-tenant multi-tenancy', why: 'Each store\'s data lives in its own database, so a bug in one store cannot expose another store\'s data.' },
+      { choice: 'Automatic subdomain mapping and tenant database creation at sign-up', why: 'Vendors launch a store without waiting for a developer.' },
+    ],
     image: '/images/projects/mapp.jpg',
     featured: true,
     liveUrl: 'https://mapp.sa/',
@@ -119,15 +176,23 @@ export const projects: Project[] = [
     fullDescription:
       'I built and tuned the official website of Al-Taawoun FC, a Saudi Premier League club. The main job was to keep it up during match-day traffic spikes.',
     problem:
-      'Traffic peaks around match announcements crashed the previous database servers and dropped connections.',
+      'A club site gets its traffic in bursts: match days and announcements. The site had to stay up when many fans arrive at once.',
     solution:
-      'I tuned the Laravel backend with heavy Redis caching on database reads and set up load balancing across a server pool.',
+      'I tuned the Laravel backend and used Redis caching so that peak traffic is served from cache instead of hitting the database on every request.',
     results: [
-      '100% uptime, with zero downtime during high-profile matches and announcements',
-      'Average server response latency during traffic spikes down 70%',
-      'Real-time match stats and ticketing widget queries integrated',
+      'Zero downtime during peak traffic spikes',
+      'Redis caching is the main tool that keeps the site up under load',
     ],
-    stack: ['Laravel', 'Redis', 'MySQL', 'Nginx', 'Load Balancing', 'Caching Systems'],
+    stack: ['Laravel', 'Redis', 'MySQL', 'Nginx', 'Caching Systems'],
+    role: 'Backend engineer: caching and performance',
+    period: '2023',
+    challenges: [
+      'Traffic arrives in sharp peaks around matches and announcements, not evenly.',
+      'Keep the site available for the whole spike, not just on average.',
+    ],
+    decisions: [
+      { choice: 'Cache database reads in Redis', why: 'Most requests during a spike ask for the same content, so serving it from memory protects the database.' },
+    ],
     image: '/images/projects/altaawoun.jpg',
     featured: true,
     liveUrl: 'https://altaawounfc.com/',
@@ -141,13 +206,20 @@ export const projects: Project[] = [
     shortDescription:
       'Open-source Laravel payment gateway package. One driver-based interface covers Stripe, PayPal and regional banks, and gateways can be swapped.',
     fullDescription: 'A payment wrapper for Laravel that puts gateways like Stripe, PayPal and local banks behind one interface.',
-    problem: 'Every payment gateway needs its own repetitive API integration code.',
+    problem: 'Every payment gateway needs its own repetitive API integration code, and a project that changes gateway has to rewrite it.',
     solution: 'I designed a driver-based payment interface for Laravel, so gateways can be swapped without rewriting the calling code.',
-    results: ['Published on Packagist, with installation steps', 'Supports Stripe, PayPal and regional banks out of the box'],
+    results: ['Open-source multi-gateway payment integration package for Laravel', 'One interface for several gateways, so the calling code stays the same when the gateway changes'],
     stack: ['PHP', 'Laravel Package', 'composer', 'APIs'],
     image: '/images/projects/pkg-payment.jpg',
     featured: false,
+    githubUrl: 'https://github.com/Kamalsroor/sroor-laravel-payment',
     year: '2024',
+    role: 'Author and maintainer',
+    context: 'Open source',
+    challenges: ['Each gateway has its own API, parameters and response format.'],
+    decisions: [
+      { choice: 'A driver-based interface', why: 'Gateways can be swapped without rewriting the calling code.' },
+    ],
   },
   {
     id: '7',
@@ -158,28 +230,44 @@ export const projects: Project[] = [
     fullDescription: 'A GitHub Actions workflow that scans pull requests and comments on logic flaws, security vulnerabilities and code quality issues.',
     problem: 'Teams spend too much review time on simple syntax and style errors in pull requests.',
     solution: 'I wrote a workflow in Python that sends each diff to the OpenAI API and posts the findings as comments on GitHub.',
-    results: ['Automated PR feedback, cutting code review time by 30%', 'Security refactor suggestions appear on the exact PR lines'],
+    results: ['Each pull request gets automated review comments on logic, security and code quality', 'Suggestions are posted on the pull request itself, as GitHub comments'],
     stack: ['Python', 'OpenAI API', 'GitHub Actions', 'Git'],
     image: '/images/projects/ai-reviewer.jpg',
     featured: false,
     githubUrl: 'https://github.com/kamalsroor1/ai-code-reviewer',
     year: '2025',
+    role: 'Author',
+    context: 'Open source',
+    challenges: ['Turn a raw diff into review comments a developer will read.'],
+    decisions: [
+      { choice: 'Run as a GitHub Actions workflow', why: 'The review runs on every pull request with no separate server to host.' },
+    ],
   },
   {
     id: '8',
     slug: 'reviewapp-sa',
     title: 'ReviewApp',
     category: 'fullstack',
-    shortDescription: 'Saudi reviews platform where users rate and comment on brands. Laravel API with a server-rendered Nuxt.js frontend for mobile SEO.',
-    fullDescription: 'A review site where users rate Saudi brands and write feedback.',
-    problem: 'Slow page loads on mobile hurt SEO ranking and user retention.',
-    solution: 'I split the backend into a Laravel API and built the user-facing app in Nuxt.js with server-side rendering.',
-    results: ['Time to first byte under 500ms across catalog pages', 'Better mobile search ranking'],
+    shortDescription: 'B2B reputation-management SaaS for Saudi clients, built at Ibtikarat. Laravel backend with real-time notifications that raised engagement by 20%.',
+    fullDescription: 'A B2B SaaS for reputation management, built for a Saudi client while I was a Senior Backend Engineer at Ibtikarat in Riyadh.',
+    problem: 'A reputation-management product for businesses needs to show new reviews to its users quickly, not on the next page refresh.',
+    solution: 'I built the Laravel backend as an API, with real-time notifications so users see new activity as it happens.',
+    results: [
+      'Engagement up 20% through real-time notifications',
+      'Employer-level figure: the Saudi client platforms at Ibtikarat ran at 10k+ daily users and 99.99% uptime',
+    ],
     stack: ['Laravel', 'Nuxt.js', 'Vue.js', 'MySQL', 'Tailwind CSS'],
     image: '/images/projects/reviewapp.jpg',
     featured: false,
     liveUrl: 'https://reviewapp.sa/',
     year: '2024',
+    role: 'Senior Backend Engineer',
+    context: 'Ibtikarat · Saudi client',
+    period: 'During Ibtikarat employment, Aug 2023 to Jun 2025',
+    challenges: ['Deliver new activity to users in real time, not on refresh.'],
+    decisions: [
+      { choice: 'Real-time notifications', why: 'Users see new activity without refreshing. Engagement rose 20% after it shipped.' },
+    ],
   },
   {
     id: '9',
@@ -190,7 +278,11 @@ export const projects: Project[] = [
     fullDescription: 'A secure network platform for global freight forwarders, logistics firms and OTI/NVOCC operators.',
     problem: 'Independent shipping agents needed to connect on a platform where members are verified first.',
     solution: 'I built a membership verification API in Laravel and the frontend in Nuxt.js.',
-    results: ['Global freight agents onboarded', 'Secure messaging and an agent-matching directory'],
+    results: ['Only verified members can join the network', 'Members find each other through an agent-matching directory and secure messaging'],
+    challenges: ['Keep the network closed to anyone who has not been verified.'],
+    decisions: [
+      { choice: 'Verify membership in the API before access is granted', why: 'The value of the network depends on every member being who they say they are.' },
+    ],
     stack: ['Laravel API', 'Nuxt.js', 'Vue.js', 'PostgreSQL', 'Tailwind CSS'],
     image: '/images/projects/wsa.jpg',
     featured: false,
@@ -204,9 +296,14 @@ export const projects: Project[] = [
     category: 'backend',
     shortDescription: 'Laravel backend API for Gaseel Express, a Saudi on-demand laundry and ironing app. It handles pickup time slots and driver route calculation.',
     fullDescription: 'The backend behind the Gaseel Express mobile apps, where customers book dry cleaning and ironing.',
-    problem: 'The app had to route drivers in real time and manage pickup time slots.',
+    problem: 'The app had to route drivers and manage pickup time slots, with many customers booking at the same time.',
     solution: 'I designed route calculation APIs and time-slot locking in Laravel.',
-    results: ['High daily booking volumes handled without concurrency conflicts', 'API responses under 100ms'],
+    results: ['A pickup slot is locked when it is booked, so two customers cannot take the same slot', 'Route calculation is exposed as an API for the driver app'],
+    role: 'Backend developer (Laravel API)',
+    challenges: ['Two customers booking the same pickup slot at the same moment.', 'Calculating routes for drivers.'],
+    decisions: [
+      { choice: 'Lock the time slot when a booking starts', why: 'Concurrent requests cannot both take the same slot.' },
+    ],
     stack: ['Laravel API', 'MySQL', 'RESTful API', 'GPS Integration'],
     image: '/images/projects/gaseel.jpg',
     featured: false,
@@ -222,7 +319,12 @@ export const projects: Project[] = [
     fullDescription: 'The booking and seat selection engine for Superjet, a national bus company in Egypt.',
     problem: 'During holiday seasons, many people try to book the same seats at once.',
     solution: 'I built the seat locking in Redis and used the Voyager admin panel to manage bookings.',
-    results: ['Redis locks prevent double bookings', 'Thousands of booking requests a day'],
+    results: ['Redis locks prevent double bookings', 'Staff manage bookings in a Voyager admin panel'],
+    challenges: ['Many people picking the same seat in the same moment during holidays.'],
+    decisions: [
+      { choice: 'Seat locks in Redis', why: 'A lock is fast and shared by every web server, so two people cannot hold the same seat.' },
+      { choice: 'Voyager for the admin panel', why: 'Staff get booking management without a custom back office.' },
+    ],
     stack: ['Laravel', 'Voyager Admin', 'Vue.js', 'MySQL', 'Redis', 'Payment Gateways'],
     image: '/images/projects/superjet.jpg',
     featured: false,
@@ -235,9 +337,25 @@ export const projects: Project[] = [
     category: 'fullstack',
     shortDescription: 'Website for Pyramids Freight, an international shipping company, with online quote requests, container tracking and a Laravel freight calculator.',
     fullDescription: 'The public site for Pyramids Freight, with online quote requests and container tracking.',
-    problem: 'Sales staff calculated prices for custom freight routes by hand, which slowed sales down.',
-    solution: 'I built an automated distance and freight price calculator in Laravel.',
-    results: ['Manual quote processing down 60%', 'Real-time shipment tracking integrated'],
+    problem: 'Freight prices depend on complex calculation logic, and customers and staff need to see where a shipment is in real time.',
+    solution: 'I architected the backend for a logistics management system: freight calculation logic in Laravel, real-time shipment tracking, Stripe payments with 3D Secure, and query indexing on the database.',
+    results: [
+      'Page load time cut by 50% (3 s to 1.5 s) after refactoring legacy SQL queries and adding database indexes',
+      'Payment failures down 15% after adding Stripe with 3D Secure',
+      'Real-time shipment tracking and freight calculation in one backend',
+    ],
+    role: 'Backend Engineer',
+    context: 'Pyramids Freight (employer) · Cairo',
+    period: 'Oct 2021 to Dec 2022',
+    challenges: [
+      'Freight pricing rules that vary by route.',
+      'Legacy SQL queries that made pages slow.',
+      'Card payments that failed too often.',
+    ],
+    decisions: [
+      { choice: 'Add database indexes and refactor legacy queries', why: 'Average page load went from 3 s to 1.5 s.' },
+      { choice: 'Stripe with 3D Secure', why: 'Payment failures dropped by 15% and the transaction success rate rose.' },
+    ],
     stack: ['Laravel', 'Blade', 'Vue.js', 'MySQL', 'Stripe API', 'Database Indexing'],
     image: '/images/projects/pyramids.jpg',
     featured: false,
@@ -253,7 +371,11 @@ export const projects: Project[] = [
     fullDescription: 'A school management portal with virtual classrooms for students and teachers.',
     problem: 'Live lessons and file uploads were overloading server storage.',
     solution: 'I built wrappers for S3-compatible cloud storage and optimized the video API queries.',
-    results: ['Thousands of students on the platform at once', 'Quiz scores feed automated report card generation'],
+    results: ['Uploaded files live in S3-compatible storage, not on the application server', 'Quiz scores feed automated report card generation'],
+    challenges: ['Server storage filling up with lesson files and uploads.'],
+    decisions: [
+      { choice: 'S3-compatible object storage behind a wrapper', why: 'Files stop competing with the application for server storage.' },
+    ],
     stack: ['Laravel API', 'Vue.js', 'MySQL', 'AWS S3', 'RESTful API'],
     image: '/images/projects/madariskm.jpg',
     featured: false,
@@ -268,7 +390,11 @@ export const projects: Project[] = [
     fullDescription: 'An assessment and onboarding dashboard for skills analysis and corporate training.',
     problem: 'Grading psychometric tests needed manual calculation.',
     solution: 'I wrote an automated scoring engine in the Laravel backend.',
-    results: ['HR clients get test reports instantly', 'Corporate training assignments run on automated workflows'],
+    results: ['The scoring engine produces test reports for HR clients without manual calculation', 'Corporate training assignments run on automated workflows'],
+    challenges: ['Psychometric test results had to be scored by hand.'],
+    decisions: [
+      { choice: 'Automated scoring in the Laravel backend', why: 'Scoring rules are applied the same way to every candidate, with no manual step.' },
+    ],
     stack: ['Laravel', 'Vue.js', 'MySQL', 'Tailwind CSS'],
     image: '/images/projects/persona.jpg',
     featured: false,
@@ -284,7 +410,11 @@ export const projects: Project[] = [
     fullDescription: 'An e-commerce site for fashion and apparel sales.',
     problem: 'Slow catalog updates in the admin panel held up staff.',
     solution: 'I built Vue.js catalog editors on top of a Laravel API.',
-    results: ['Batch catalog updates are instant', 'Local courier APIs integrated for shipping orders'],
+    results: ['Staff edit the catalog in Vue.js editors on top of a Laravel API', 'Local courier APIs integrated for shipping orders'],
+    challenges: ['Catalog updates in the admin panel were slow for staff.'],
+    decisions: [
+      { choice: 'Vue.js catalog editors on a Laravel API', why: 'Staff edit products in the browser without full page reloads.' },
+    ],
     stack: ['Laravel', 'Vue.js', 'MySQL', 'Tailwind CSS'],
     image: 'https://mostaql.hsoubcdn.com/uploads/thumbnails/812484/5fb9e7576851c/screenshot-sicily-test-1606018840024.png',
     featured: false,
@@ -299,7 +429,12 @@ export const projects: Project[] = [
     fullDescription: 'A platform for learning about and buying real estate investment opportunities.',
     problem: 'Property listing search was slow and the pages had poor SEO structure.',
     solution: 'I tuned the SQL indexes and gave the pages search-engine-friendly metadata.',
-    results: ['Organic real estate search traffic up 25%', 'Search responses under 50ms'],
+    results: ['Property search runs on tuned SQL indexes', 'Pages carry search-engine-friendly metadata'],
+    challenges: ['Slow property search.', 'Poor SEO structure on listing pages.'],
+    decisions: [
+      { choice: 'Tune SQL indexes for the search queries', why: 'Listing search was the slow path.' },
+      { choice: 'Add search-engine-friendly metadata to every page', why: 'Listing pages had a weak SEO structure.' },
+    ],
     stack: ['Laravel', 'Vue.js', 'jQuery', 'Bootstrap', 'Sass', 'SEO'],
     image: '/images/projects/buytoinvest.jpg',
     featured: false,
@@ -314,7 +449,11 @@ export const projects: Project[] = [
     fullDescription: 'A site for finding and booking boutique hotels and workspace suites.',
     problem: 'Rooms were overbooked in high-occupancy seasons.',
     solution: 'I designed transactional room availability locks at the database layer.',
-    results: ['No more booking conflicts', 'PDF reservation documents for clients'],
+    results: ['Availability is locked in a database transaction, so a room cannot be booked twice', 'Guests get a PDF reservation document'],
+    challenges: ['Rooms were overbooked when occupancy was high.'],
+    decisions: [
+      { choice: 'Availability locks inside database transactions', why: 'Two bookings cannot commit for the same room, whatever the load.' },
+    ],
     stack: ['Laravel', 'Vue.js', 'Sass', 'jQuery', 'MySQL'],
     image: '/images/projects/hazel.jpg',
     featured: false,
@@ -329,7 +468,11 @@ export const projects: Project[] = [
     fullDescription: 'A platform where event managers register, create and sell tickets for live events.',
     problem: 'Event managers wanted fully branded landing pages and their own checkout.',
     solution: 'I implemented tenancy models and used Laravel Cashier for subscription payouts.',
-    results: ['Multiple active event tenants', 'Ticket QR codes generated automatically'],
+    results: ['Each event organizer gets a branded landing page and its own checkout', 'Ticket QR codes are generated automatically'],
+    challenges: ['Give each organizer a branded page and a separate checkout on one platform.'],
+    decisions: [
+      { choice: 'Tenancy models, with Laravel Cashier for payouts', why: 'Each organizer is a tenant with its own branding and checkout.' },
+    ],
     stack: ['Laravel', 'Vue.js', 'Tenancy', 'Tailwind CSS', 'Cashier'],
     image: '/images/projects/events.jpg',
     featured: false,
@@ -344,7 +487,18 @@ export const projects: Project[] = [
     fullDescription: 'The official car rental booking engine for the Abu Diyab fleet in KSA.',
     problem: 'Prices had to change with seasonal demand, the number of rental days and the vehicle class.',
     solution: 'I built a dynamic pricing matrix in the Laravel backend API.',
-    results: ['Rental price calculations are automated', 'Regional payment gateway integration (Riyad Bank)'],
+    results: [
+      'Rental prices are calculated automatically from season, rental days and vehicle class',
+      'Riyad Bank and Mastercard payment APIs integrated',
+      'SEO-driven organic traffic up 20%',
+    ],
+    role: 'Mid-Level Engineer, booking engine and payments',
+    context: 'Client in Saudi Arabia · early-career roles 2019 to 2021',
+    period: 'Within 2019 to 2021',
+    challenges: ['One price depends on seasonal demand, the number of rental days and the vehicle class.', 'Online card payments with Saudi banks.'],
+    decisions: [
+      { choice: 'A pricing matrix in the backend API', why: 'Season, days and vehicle class can change independently, so the price is calculated by one set of rules instead of by hand.' },
+    ],
     stack: ['Laravel', 'Vue.js', 'MySQL', 'Payment APIs'],
     image: '/images/projects/abudiyab.jpg',
     featured: false,
@@ -359,7 +513,11 @@ export const projects: Project[] = [
     fullDescription: 'A modular SaaS for inventory, sales logs and financial accounting reports.',
     problem: 'Building complex balance sheets on request was exhausting server memory.',
     solution: 'I moved the heavy calculations to background queue workers in Laravel.',
-    results: ['Reports that took 12s to render now load from cache', 'Financial calculations stayed 100% accurate'],
+    results: ['Heavy reports are built by background queue workers and read from cache', 'Web requests no longer carry the heavy financial calculations'],
+    challenges: ['Building complex balance sheets on request used too much server memory.'],
+    decisions: [
+      { choice: 'Move heavy calculations to Laravel queue workers', why: 'Web requests stop exhausting server memory, and results are served from cache.' },
+    ],
     stack: ['Laravel', 'Vue.js', 'MySQL', 'Queues', 'Redis'],
     image: '/images/projects/moohaseb.jpg',
     featured: false,
@@ -374,7 +532,11 @@ export const projects: Project[] = [
     fullDescription: 'A showcase site for an interior and exterior design company, with high-resolution portfolios.',
     problem: 'Heavy portfolio images slowed the site down for mobile users.',
     solution: 'I added lazy loading and queued WebP image conversion.',
-    results: ['Site speed score up 45%', 'A clean admin panel for uploading media'],
+    results: ['Images load lazily and are converted to WebP in the background', 'An admin panel for uploading media'],
+    challenges: ['Heavy portfolio images slowed the site for mobile users.'],
+    decisions: [
+      { choice: 'Lazy loading plus queued WebP conversion', why: 'Mobile users download smaller files, and conversion does not block the upload.' },
+    ],
     stack: ['Laravel', 'Vue.js', 'Sanctum', 'Bootstrap', 'MySQL'],
     image: '/images/projects/tamayoz.jpg',
     featured: false,
@@ -389,7 +551,11 @@ export const projects: Project[] = [
     fullDescription: 'A portal where clients upload design files and book custom print services.',
     problem: 'Checking file size and dimensions before printing slowed order handling.',
     solution: 'I added frontend and backend validation for PDF and image uploads.',
-    results: ['Orders with bad file resolutions down 50%', 'Payment collection built into the order flow'],
+    results: ['Uploaded PDF and image files are checked in the browser and again on the server', 'Payment collection is built into the order flow'],
+    challenges: ['Files with the wrong size or resolution slowed order handling.'],
+    decisions: [
+      { choice: 'Validate uploads on the frontend and the backend', why: 'The customer hears about a bad file at once, and the server still rejects what the browser missed.' },
+    ],
     stack: ['Laravel', 'Vue.js', 'MySQL', 'SEO'],
     image: '/images/projects/rocketprint.jpg',
     featured: false,
@@ -403,8 +569,13 @@ export const projects: Project[] = [
     shortDescription: 'Backend for Theqa, a QA platform: a Laravel API with OAuth2 sign-in, role-based access and Redis caching on the busiest endpoints.',
     fullDescription: 'The backend for Theqa, a quality-assurance platform where many clients hit the same APIs at once.',
     problem: 'The platform needed secure sign-in for many client organisations, and APIs that stay up under heavy load.',
-    solution: 'I built the Laravel API with OAuth2 authentication, role-based access and caching for the busiest endpoints.',
+    solution: 'I built the Laravel API with OAuth2 authentication for the high-load endpoints.',
     results: ['99.9% availability for the high-load APIs', 'OAuth2 sign-in for client organisations'],
+    role: 'Backend developer (Laravel API)',
+    challenges: ['Secure sign-in for many client organisations.', 'High-load APIs that have to stay up.'],
+    decisions: [
+      { choice: 'OAuth2 for authentication', why: 'Client organisations sign in with standard, token-based access.' },
+    ],
     stack: ['Laravel', 'OAuth2', 'MySQL', 'Redis', 'RESTful API'],
     image: '/images/myimage.png',
     featured: false,
