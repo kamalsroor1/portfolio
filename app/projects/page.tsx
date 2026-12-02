@@ -8,6 +8,7 @@ export const metadata: Metadata = pageMeta({
   title: "Projects & case studies",
   description: `${projects.length} case studies by Kamal Sroor: SaaS, e-commerce, logistics and ERP backends across Saudi Arabia and Egypt.`,
   path: "/projects/",
+  og: "page-projects",
 });
 
 const GROUPS = [

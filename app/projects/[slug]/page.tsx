@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = getProjectBySlug(slug);
   if (!p) return { title: "Project not found" };
-  return pageMeta({ title: `${p.title} — case study`, description: p.shortDescription, path: `/projects/${p.slug}/`, type: "article" });
+  return pageMeta({ title: `${p.title} — case study`, description: p.shortDescription, path: `/projects/${p.slug}/`, type: "article", og: `project-${p.slug}` });
 }
 
 export default async function ProjectPage({ params }: Props) {

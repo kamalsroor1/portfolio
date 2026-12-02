@@ -1,6 +1,6 @@
 /* Server-rendered home sections: all copy is in the static HTML (SEO + LCP); 3D canvases are filled in later. */
 import Link from "next/link";
-import { site, hero, proof, story, facts, education, certifications } from "@/data/site";
+import { site, hero, proof, story, facts, education, certifications, faq } from "@/data/site";
 import { caseStudies, alsoShipped, steps, integrations, experience, openSource, type CaseStudy } from "@/data/work";
 import { toolbox, practices, domains } from "@/data/skills";
 import { clientCards, projects, HOME_CLIENTS } from "@/data/projects";
@@ -311,6 +311,25 @@ export function Writing() {
           ))}
         </div>
         <Link className="more" href="/blog/">All {blogPosts.length} articles →</Link>
+      </div>
+    </section>
+  );
+}
+
+export function Faq() {
+  return (
+    <section id="faq" aria-labelledby="faq-h">
+      <div className="wrap">
+        <div className="label">Quick answers</div>
+        <h2 id="faq-h" className="rv">What recruiters usually ask.</h2>
+        <div className="faq">
+          {faq.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

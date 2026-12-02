@@ -10,7 +10,7 @@ export const site = {
   tagline: "Senior Backend & Forward Deployed Engineer",
   title: "Kamal Sroor — Senior Backend & Forward Deployed Engineer",
   description:
-    "Senior Backend & Forward Deployed Engineer in Cairo. 7+ years building Laravel and FastAPI backends for companies in Egypt and Saudi Arabia, and now AI agents in production.",
+    "Senior Backend & Forward Deployed Engineer in Cairo: 7+ years of Laravel and FastAPI backends for Egypt and Saudi Arabia, now shipping AI agents.",
   location: { city: "Cairo", country: "Egypt", countryCode: "EG", timezone: "UTC+2" },
   email: "kamal.s.sroor@gmail.com",
   phone: "+20 101 231 6954",
@@ -60,6 +60,22 @@ export const facts = [
   { label: "Work", value: "Remote or relocate (KSA · UAE · Qatar)" },
   { label: "Languages", value: "Arabic (native) · English (advanced)" },
   { label: "Experience", value: "7+ years in production" },
+];
+
+/**
+ * Recruiter questions, answered in plain sentences. Shown on the home page (#faq), published as FAQPage
+ * JSON-LD and in /llms.txt so search engines and AI assistants quote the same facts. Keep in sync with the CV.
+ */
+export const faq: { q: string; a: string }[] = [
+  { q: "Is Kamal Sroor available, and when can he start?", a: "Yes. He is open to full-time roles and can start about 15 days after an offer." },
+  { q: "Where is he based? Will he relocate?", a: "He is based in Cairo, Egypt (UTC+2). He works remotely, or can relocate to Saudi Arabia, the UAE or Qatar." },
+  { q: "What roles is he looking for?", a: "Senior Backend Engineer and Forward Deployed Engineer roles: building backends and AI features, and working directly with the people who use them." },
+  { q: "What is his main tech stack?", a: "Laravel (PHP 8), FastAPI (Python) and NestJS on the backend; Vue and React on the front end; MySQL, PostgreSQL and Redis; Docker, GitHub Actions and Nginx to ship." },
+  { q: "What AI systems has he built?", a: "An AI agent for a Saudi healthcare client that transcribes doctor video consultations live (OpenAI Realtime API), drafts the medical report and writes it into the clinic system with tool calls, cutting documentation from about 30 minutes to under 10. Also a RAG chatbot with LangChain and pgvector, and ERP Copilot, an MCP-based assistant that is in progress." },
+  { q: "Has he worked with companies in Saudi Arabia?", a: "Yes. Ibtikarat in Riyadh (2023–2025, SaaS and e-commerce platforms at 10k+ daily users), SDC App (2026, a loyalty platform) and Abudiyab Rent A Car. He has integrated Saudi banks and gateways such as Al Rajhi Bank, Riyad Bank, Moyasar, Tap, Tamara and Tabby." },
+  { q: "How many years of experience does he have?", a: "7+ years in production since 2019, as a backend engineer and team lead in Egypt and Saudi Arabia, plus custom ERP systems built as a freelancer." },
+  { q: "Which languages does he speak?", a: "Arabic (native) and English (advanced)." },
+  { q: "How can I contact him or get his CV?", a: "Email kamal.s.sroor@gmail.com or WhatsApp +20 101 231 6954. The CV is at kamal-sroor.online/cv/Kamal-Sroor-CV.pdf." },
 ];
 
 export const education = {

@@ -98,3 +98,8 @@ jobs:
           protocol: ftps
           security: loose
           timeout: 120000
+
+      - name: Notify search engines (IndexNow)
+        if: steps.gate.outputs.skip != 'true'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs out/sitemap.xml

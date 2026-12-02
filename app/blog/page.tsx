@@ -9,6 +9,7 @@ export const metadata: Metadata = pageMeta({
   title: "Writing — notes from building real systems",
   description: "Articles by Kamal Sroor on system design, Laravel, databases and using AI across the developer workflow.",
   path: "/blog/",
+  og: "page-blog",
 });
 
 export default function BlogPage() {

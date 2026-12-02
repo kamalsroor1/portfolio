@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   title: { default: site.title, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
+  // Search Console ownership (public token, safe to ship).
+  verification: { google: "28oyfKA7ymuXr1IFBL_a7g204T97X3r0Pi-iNYYddw0" },
   authors: [{ name: site.name, url: abs("/") }],
   creator: site.name,
   keywords: [

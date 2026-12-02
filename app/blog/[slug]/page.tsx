@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) return { title: "Article not found" };
-  return pageMeta({ title: cleanTitle(post.title), description: post.summary, path: `/blog/${post.slug}/`, type: "article", publishedTime: iso(post.publishDate) });
+  return pageMeta({ title: cleanTitle(post.title), description: post.summary, path: `/blog/${post.slug}/`, type: "article", publishedTime: iso(post.publishDate), og: `blog-${post.slug}` });
 }
 
 export default async function BlogPostPage({ params }: Props) {

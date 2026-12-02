@@ -9,6 +9,7 @@ export const metadata: Metadata = pageMeta({
   title: "LinkedIn posts — backend and AI engineering notes",
   description: "Kamal Sroor's recent LinkedIn posts on backend engineering, AI agents, RAG, evals and forward-deployed work, in Arabic and English.",
   path: "/posts/",
+  og: "page-posts",
 });
 
 export default function PostsPage() {
